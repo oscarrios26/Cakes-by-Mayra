@@ -1,0 +1,111 @@
+.form-parent{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+.form{
+  display: flex;
+  flex-direction: column;
+  box-shadow:  0 1px 5px 0 rgba(0, 0, 0, .9);
+  border-radius: 2px;
+  width: 600px;
+  height: 1050px;
+  padding: 40px;
+}
+
+span{
+  margin-bottom: 20px;
+}
+
+fieldset{
+  padding: 5px;
+}
+
+.user-data{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.text{
+  height: 25px;
+}
+
+h1{
+  font-family: Times New Roman, Times, serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.files{
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+small{
+  color: #6c757d;
+  margin-bottom: 10px;
+}
+
+#date{
+  width: 150px;
+}
+
+#servings{
+  width: 50px;
+}
+
+#file{
+  display: none;
+}
+
+.file-label{
+  width: 50px;
+  height: 70px;
+  cursor: pointer;
+  margin-right: 30px;
+}
+
+.file-flexdiv{
+  display: flex;
+}
+
+.file-list{
+  display: flex;
+  flex-direction: column;
+  margin: 0px;
+  overflow-y: scroll;
+  height: 60px;
+  font-size: x-small;
+}
+
+button{
+  cursor: pointer;
+  width: 35%;
+  margin: 0 auto;
+  background-color: #fff;
+  border: solid grey 2px;
+  font-size:  20px;
+}
+
+button:hover{
+  opacity: .5;
+}
+
+.spinner-div{
+  margin: 0 auto;
+}
+
+.form-success-msg{
+  color: red;
+  margin: 0 auto;
+  margin-top: -30px;
+  padding-bottom: 20px;
+}
