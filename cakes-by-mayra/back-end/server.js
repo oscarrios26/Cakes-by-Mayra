@@ -15,7 +15,7 @@ app.use("/api", routes);
 db.on("connected", () => {
 	app.listen(PORT, () =>
 		process.env.NODE_ENV === "production"
-			? console.log(`Express server running in production on port ${PORT}\n\n`)
+			? console.log(`Express server running in production on port ${PORT}`)
 			: console.log(
 					`Express server running in development on: http://localhost:${PORT}`
 			  )
