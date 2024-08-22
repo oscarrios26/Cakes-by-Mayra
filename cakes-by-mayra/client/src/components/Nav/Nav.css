@@ -1,0 +1,49 @@
+.nav{
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  height:70px;
+  background-color: rgba(248, 184, 214, 0.754);
+  padding-bottom: 5px;
+}
+
+.name{
+  font-size: 2rem;
+  text-decoration: none;
+ color:  #fff;
+}
+.home-link{
+  text-decoration: none;
+ color:  #fff;
+}
+
+.cake-gallery-link{
+  text-decoration: none;
+ color:  #fff;
+}
+
+.cookie-gallery-link{
+  text-decoration: none;
+ color:  #fff;
+}
+
+.form-link{
+  text-decoration: none;
+ color:  #fff;
+}
+
+.home-link:hover{
+  text-decoration: underline;
+}
+
+.cake-gallery-link:hover{
+  text-decoration: underline;
+}
+
+.cookie-gallery-link:hover{
+  text-decoration: underline;
+}
+
+.form-link:hover{
+  text-decoration: underline;
+}

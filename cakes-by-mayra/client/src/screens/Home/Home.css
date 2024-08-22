@@ -1,0 +1,60 @@
+.home-container{
+  display: flex;
+  flex-direction: column;
+  max-width: 1300px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: rgba(248, 199, 222, 0.8); 
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+hr{
+  width: 95%;
+  margin:  0 auto;
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #000000;
+  padding: 0;
+  color: black;
+}
+
+.logo{
+  width: 200px;
+  margin: 0 auto;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+}
+
+.greetings-span{
+  color: #202020b1;
+  text-align: center;
+}
+
+.home-pics-div{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 60px;
+  margin-bottom: 60px;
+  align-content: flex-start;
+}
+
+.home-pics{
+  width: 400px;
+  height: 300px;
+  padding: 10px;
+}
+
+.home-child-div{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
