@@ -3,8 +3,7 @@
   justify-content: space-around;
   align-items: end;
   height:70px;
-  /* background-color: rgba(248, 184, 214, 0.754); */
-  background-color: rgb(239, 180, 190);
+  background-color: rgba(248, 184, 214, 0.754);
   padding-bottom: 5px;
 }
 

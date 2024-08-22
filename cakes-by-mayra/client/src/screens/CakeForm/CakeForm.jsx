@@ -1,4 +1,4 @@
-import "./Form.css"
+import "./CakeForm.css"
 import { useRef } from 'react';
 import Layout from "../../components/Layout/Layout"
 import { useState } from "react"
@@ -8,7 +8,7 @@ import randomstring from "randomstring";
 import { TailSpin } from "react-loader-spinner";
 import AWS from 'aws-sdk'
 
-export default function Form() {
+export default function CakeForm() {
   const inputRef = useRef(null)
     const s3 = new AWS.S3({
     accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
@@ -116,7 +116,7 @@ export default function Form() {
         <form action="POST" className="form" onSubmit={handleSubmit}>
           <p className="form-success-msg">{formMsg}</p>
               <h1>CAKE ORDER INQUIRY FORM</h1><span>
-                Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbyMayra@yahoo.com or through direct message @ 6827011376 if you have any questions or concerns.
+                Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
               </span><span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span><span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span><span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span><div className="user-data">
                   <label for="name">Name*</label>
                   <input type="text" className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
@@ -129,7 +129,7 @@ export default function Form() {
                   <label for="date">Date needed*</label>
                   <input type="date" id="date" required name="date_needed" value={inquiry.date_needed} onChange={handleChange} />
                   <fieldset>
-                    <legend>Cake finish</legend>
+                    <legend>Cake finish*</legend>
                     <div>
                       <input type="radio" id="butter-cream" name="cake_finish" value="Butter Cream" onChange={handleChange} required />
                       <label for="butter-cream">Butter Cream</label>
@@ -148,7 +148,7 @@ export default function Form() {
                     </div>
                   </fieldset>
                   <fieldset>
-                    <legend>Will you be picking up your order or would you like delivery?</legend>
+                    <legend>Will you be picking up your order or would you like delivery?*</legend>
                     <div>
                       <input type="radio" id="pickup" name="delivery_method" value="Pick Up" onChange={handleChange} required />
                       <label for="pickup">Pick Up</label>
@@ -173,7 +173,7 @@ export default function Form() {
                       </div>
                       <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file"/>
                     </div>
-                    <small>If your picture file sizes are too big, email the pictures to mayraOcampo@gmail.com</small>
+                    <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
             </div>
             {
               loading ? (

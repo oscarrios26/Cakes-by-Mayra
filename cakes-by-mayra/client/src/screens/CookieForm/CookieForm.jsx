@@ -127,7 +127,7 @@ export default function CookieForm() {
           <p className="form-success-msg">{formMsg}</p>
           <h1>COOKIE ORDER INQUIRY FORM</h1>
           <span>
-            Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbyMayra@yahoo.com or through direct message @ 6827011376 if you have any questions or concerns.
+            Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
           </span>
           <span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span>
           <span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span>
@@ -151,14 +151,14 @@ export default function CookieForm() {
           </div>
           <div>
               <input type="radio" id="custom-amount" name="servings" value="custom-amount" onChange={handleChange} required/>
-              <label for="custom-amount">Custom amount</label>
-                <input type="text" placeholder="cookie count" id="custom-amount" className="amount-text" name="count" value={inquiry.count} onChange={handleChange}/>
+              <label for="custom-amount">Dozen amount</label>
+                <input type="text" id="custom-amount" className="amount-text" name="count" value={inquiry.count} onChange={handleChange}/>
           </div>
           </fieldset>
               <label for="date">Date needed*</label>
               <input type="date" id="date" required name="date_needed" value={inquiry.date_needed} onChange={handleChange} />
           <fieldset>
-          <legend>Will you be picking up your order or would you like delivery?</legend>
+          <legend>Will you be picking up your order or would you like delivery?*</legend>
           <div>
             <input type="radio" id="pickup" name="delivery_method" value="Pick Up" onChange={handleChange} required/>
             <label for="pickup">Pick Up</label>
@@ -185,7 +185,7 @@ export default function CookieForm() {
                 </div>
                 <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file" />
               </div>
-            <small>If your picture file sizes are too big, email the pictures to mayraOcampo@gmail.com</small>
+            <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
             </div>
             {
             loading ? (

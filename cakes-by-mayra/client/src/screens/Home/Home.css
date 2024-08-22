@@ -1,19 +1,17 @@
 .home-container{
   display: flex;
   flex-direction: column;
-  /* max-width: 1300px;
-  margin: 0 auto; */
-  /* background-color: rgba(248, 199, 222, 0.8); */
-  background-color: rgb(241, 192, 200);
+  max-width: 1300px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: rgba(248, 199, 222, 0.8); 
   padding-left: 25px;
   padding-right: 25px;
 }
-.greeting-div{
-width: 70%;
-margin:  0 auto;
-}
 
 hr{
+  width: 95%;
+  margin:  0 auto;
   display: block;
   height: 1px;
   border: 0;
@@ -30,23 +28,25 @@ hr{
   border-radius: 50%;
 }
 
-.greeting-text{
-  margin-bottom: 30px;
+.greetings-span{
   color: #202020b1;
+  text-align: center;
 }
 
 .home-pics-div{
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   flex-wrap: wrap;
-  height: 1000px;
-  width: 1000px;
+  height: 100%;
+  max-width: 900px;
   margin: 0 auto;
   margin-top: 60px;
+  margin-bottom: 60px;
+  align-content: flex-start;
 }
 
 .home-pics{
-  width: 100%;
+  width: 400px;
   height: 300px;
   padding: 10px;
 }
@@ -54,5 +54,7 @@ hr{
 .home-child-div{
   display: flex;
   flex-direction: row;
+  justify-content: center;
   width: 100%;
+  flex-wrap: wrap;
 }
