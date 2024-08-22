@@ -17,7 +17,7 @@ db.on("connected", () => {
 		process.env.NODE_ENV === "production"
 			? console.log(`Express server running in production on port ${PORT}`)
 			: console.log(
-					`Express server running in development on: http://localhost:${PORT} `
+					`Express server running in development on: http://localhost:${PORT}`
 			  )
 	);
 });
