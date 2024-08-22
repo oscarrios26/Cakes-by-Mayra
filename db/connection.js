@@ -11,7 +11,7 @@ mongoose
 	);
 
 mongoose.connection.on("disconnected", () =>
-	console.log(chalk.bold(`Disconnected from MongoDB!`))
+	console.log(chalk.bold(`Disconnected from MongoDB! `))
 );
 
 mongoose.connection.on("error", (error) =>
