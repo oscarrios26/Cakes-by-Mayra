@@ -16,9 +16,6 @@ const CookieClient = new Schema(
 		servings: {
 			type: String,
 		},
-		count: {
-			type: String,
-		},
 		date_needed: {
 			type: String,
 		},
