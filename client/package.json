@@ -42,6 +42,6 @@
     ]
   },
   "devDependencies": {
-    "web-vitals": "^4.2.2"
+    "web-vitals": "^4.2.3"
   }
 }
