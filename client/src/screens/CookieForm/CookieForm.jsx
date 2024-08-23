@@ -133,46 +133,46 @@ export default function CookieForm() {
           <span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span>
           <span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span>
           <div className="user-data">
-            <label for="name">Name*</label>
+            <label htmlFor="name">Name*</label>
             <input type="text" className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange}/>
-            <label for="email">Email*</label>
+            <label htmlFor="email">Email*</label>
             <input type="email" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange}/>
-            <label for="number">Phone Number*</label>
+            <label htmlFor="number">Phone Number*</label>
             <input type="text" className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
             <fieldset>
           <legend>Amount of cookies* (minimun 1 dozed)</legend>
           <div>
             <input type="radio" id="1dozed" name="servings" value="1-dozen" onChange={handleChange} required/>
-            <label for="1dozed">1 dozen</label>
+            <label htmlFor="1dozed">1 dozen</label>
           </div>
           <div>
               <input type="radio" id="2dozed" name="servings" value="2-dozen" onChange={handleChange} required/>
-              <label for="2dozed">2 dozen</label>
+              <label htmlFor="2dozed">2 dozen</label>
           </div>
           <div>
               <input type="radio" id="custom-amount" name="servings" value="custom-amount" onChange={handleChange} required/>
-              <label for="custom-amount">Dozen amount</label>
+              <label htmlFor="custom-amount">Dozen amount</label>
                 <input type="text" id="custom-amount" className="amount-text" name="count" value={inquiry.count} onChange={handleChange}/>
           </div>
           </fieldset>
-              <label for="date">Date needed*</label>
+              <label htmlFor="date">Date needed*</label>
               <input type="date" id="date" required name="date_needed" value={inquiry.date_needed} onChange={handleChange} />
           <fieldset>
           <legend>Will you be picking up your order or would you like delivery?*</legend>
           <div>
             <input type="radio" id="pickup" name="delivery_method" value="Pick Up" onChange={handleChange} required/>
-            <label for="pickup">Pick Up</label>
+            <label htmlFor="pickup">Pick Up</label>
           </div>
           <div>
               <input type="radio" id="delivery" name="delivery_method" value="Delivery" onChange={handleChange} required/>
-                <label for="delivery">Delivery</label>
+                <label htmlFor="delivery">Delivery</label>
                 <input type="text" placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text"/>
           </div>
           </fieldset>
             <div className="files">
               <p className="file-text"> Design* (please include pictures for reference)</p>
               <div className="file-flexdiv">
-                <label for="file"><GoFileSubmodule className="file-label" /></label>
+                <label htmlFor="file"><GoFileSubmodule className="file-label" /></label>
                 <div className="file-list">
                   {
                     files.map(file => (
