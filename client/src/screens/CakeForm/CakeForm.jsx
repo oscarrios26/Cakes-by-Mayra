@@ -112,7 +112,8 @@ export default function CakeForm() {
   }
   return (
     <Layout>
-      <div className="form-parent">
+      <div className="form-container">
+        <div className="form-div">
         <form action="POST" className="form" onSubmit={handleSubmit}>
           <p className="form-success-msg">{formMsg}</p>
               <h1>CAKE ORDER INQUIRY FORM</h1><span>
@@ -183,8 +184,9 @@ export default function CakeForm() {
               ) :
                 <button>Submit</button>}
                 </div>
-            </form>
-      </div>
+          </form>
+          </div>
+        </div>
   </Layout>
   )
 }

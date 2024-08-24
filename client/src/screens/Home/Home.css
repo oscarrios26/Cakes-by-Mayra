@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   max-width: 1300px;
-  min-height: 100vh;
+  min-width: 500px;
   margin: 0 auto;
   background-color: rgba(248, 199, 222, 0.8); 
   padding-left: 25px;
@@ -21,7 +21,7 @@ hr{
 }
 
 .logo{
-  width: 200px;
+  max-width: 200px;
   margin: 0 auto;
   margin-top: 30px;
   margin-bottom: 20px;
@@ -37,6 +37,7 @@ hr{
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  width: 100%;
   margin: 0 auto;
   margin-top: 60px;
   margin-bottom: 60px;
@@ -47,17 +48,11 @@ hr{
 
 .home-pics{
   width: 400px;
+  min-width: 50px;
   height: 300px;
   padding: 10px;
 }
 
-.home-child-div{
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  width: 100%;
-  flex-wrap: wrap;
-}
 
 @media screen and (max-width: 430px) {
   .home-pics{
@@ -68,5 +63,8 @@ hr{
 .home-pics-div{
   padding-left: 0px;
   padding-right: 0px;
+}
+.home-container{
+  width: 100;
 }
 }

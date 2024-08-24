@@ -5,6 +5,7 @@
   height: 70px;
   background-color: rgba(248, 184, 214, 0.754);
   width: 100%;
+  min-width: 500px;
 }
 
 .ig-logo{
