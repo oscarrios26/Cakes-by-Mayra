@@ -39,6 +39,7 @@ hr{
   flex-wrap: wrap;
   height: 100%;
   max-width: 900px;
+  min-width: 50px;
   margin: 0 auto;
   margin-top: 60px;
   margin-bottom: 60px;
@@ -57,4 +58,12 @@ hr{
   justify-content: center;
   width: 100%;
   flex-wrap: wrap;
+}
+
+@media screen and (max-width: 430px) {
+  .home-pics{
+  width: 150px;
+  height: 120px;
+  padding: 10px;
+}
 }
