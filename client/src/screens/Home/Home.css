@@ -61,8 +61,13 @@ hr{
 
 @media screen and (max-width: 430px) {
   .home-pics{
-  width: 150px;
+  width: 50%;
   height: 120px;
   padding: 10px;
+}
+.home-pics-div{
+  background-color: red;
+  padding-left: 0px;
+  padding-right: 0px;
 }
 }
