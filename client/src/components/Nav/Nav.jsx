@@ -25,7 +25,7 @@ export default function Nav() {
       <nav className="nav phone-version">
       <div class="mobile-container">
       <div class="topnav">
-        <NavLink to="/" className="name">Cakes By Mayra</NavLink>
+        <NavLink to="/"><h2 className="nav-name">Cakes By Mayra</h2></NavLink>
         <div id="myLinks">
           <NavLink to="/" className="home-link">HOME</NavLink>
       <NavLink to="/cake-gallery" className="cake-gallery-link">CAKE GALLERY</NavLink>
