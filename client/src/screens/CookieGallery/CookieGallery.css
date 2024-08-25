@@ -7,9 +7,9 @@ padding-top: 30px;
 }
 
 @media screen and (max-width: 430px) {
-  .cookie-gallery-span{
+.cookie-gallery-span{
 margin:  0 auto;
-font-size: 4rem;
+font-size: 3.5rem;
 margin-bottom: 30px;
 }
 }
