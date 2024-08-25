@@ -33,7 +33,7 @@ export default function Nav() {
       <NavLink to="/cake-inquiry" className="form-link">CAKE ORDER INQUIRY</NavLink>
       <NavLink to="/cookie-inquiry" className="form-link">COOKIE ORDER INQUIRY</NavLink>
         </div>
-        <a href="" class="icon" onClick={(e)=>myFunction(e)}>
+        <a href="/" class="icon" onClick={(e)=>myFunction(e)}>
           <i class="fa fa-bars"></i>
         </a>
         </div>
