@@ -64,7 +64,7 @@
 
 .topnav {
   overflow: hidden;
-  background-color: #333;
+  /* background-color: #333; */
   position: relative;
 }
 
@@ -104,5 +104,8 @@
   }
   .mobile-container{
     width: 100%;
+  }
+  .nav{
+    height: 48px;
   }
 }
