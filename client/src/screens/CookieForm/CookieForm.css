@@ -100,3 +100,11 @@ button{
 .address-text{
   margin-left: 5px;
 }
+
+@media screen and (max-width: 430px) {
+  .cookie-form{
+    max-width: 400px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
