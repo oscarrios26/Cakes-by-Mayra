@@ -109,7 +109,8 @@ button:hover{
 @media screen and (max-width: 430px) {
   .form{
     max-width: 400px;
-    height: 1150px;
+    background-color: red;
+    min-height: 1150px;
     padding-left: 10px;
     padding-right: 10px;
   }
