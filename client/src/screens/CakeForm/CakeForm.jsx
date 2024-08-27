@@ -31,6 +31,7 @@ export default function CakeForm() {
   const [files, setFiles] = useState([])
   const [submitMsg, setSubmitMsg] = useState({})
   const [submitBtn, setSubmitBtn] = useState({})
+  const [errorMsg, setErrorMsg] = useState({})
   const handleChange = (e) => {
     const attri = document.querySelector('.address-text')
     if (e.target.value === "Pick Up") {
@@ -65,37 +66,38 @@ export default function CakeForm() {
         let randomStr = randomstring.generate(20);
         fileName.push(`${inquiry.email}/${randomStr}/${dateTime}`)
         const params = {
-        Bucket: 'cakes-by-mayra-clients/cakes',
-        Key: `${inquiry.email}/${randomStr}/${dateTime}`,
-        Body: file
-      };
-      await s3.upload(params, function(error, data) {
-        if (error) {
-          throw error
-        }
-      }).promise()
+          Bucket: 'cakes-by-mayra-clients/cakes',
+          Key: `${inquiry.email}/${randomStr}/${dateTime}`,
+          Body: file
+        };
+        await s3.upload(params, function (error, data) {
+          if (error) {
+            throw error
+          }
+        }).promise()
       })
       const userData = {
-      name: inquiry.name,
-      email: inquiry.email,
-      phone_number: inquiry.phone_number,
-      servings: inquiry.servings,
-      date_needed: inquiry.date_needed,
-      cake_finish: inquiry.cake_finish,
-      delivery_method: inquiry.delivery_method,
-      address: inquiry.address,
-      s3: fileName
+        name: inquiry.name,
+        email: inquiry.email,
+        phone_number: inquiry.phone_number,
+        servings: inquiry.servings,
+        date_needed: inquiry.date_needed,
+        cake_finish: inquiry.cake_finish,
+        delivery_method: inquiry.delivery_method,
+        address: inquiry.address,
+        s3: fileName
       }
       await createCakeClient(userData)
       
-      setInquiry({ name: '',
-      email: '',
-      phone_number: '',
-      servings: '',
-      date_needed: '',
-      cake_finish: '',
-      delivery_method: '',
-      address: '',
+      setInquiry({
+        name: '',
+        email: '',
+        phone_number: '',
+        servings: '',
+        date_needed: '',
+        cake_finish: '',
+        delivery_method: '',
+        address: '',
         s3: '',
       })
       setFiles([])
@@ -106,13 +108,33 @@ export default function CakeForm() {
         }
       }
       setFormMsg('*Inquiry Submitted. Please allow 24-48 hours for responce.*')
-    } catch (error) {
-      setFormMsg('*Servers temporary down. Please try again later.*')
-    }finally {
       setLoading(false);
-      setSubmitBtn({display: 'none'})
-      setSubmitMsg({display: 'flex'})
-  }
+      setSubmitBtn({ display: 'none' })
+      setSubmitMsg({ display: 'flex' })
+    } catch (error) {
+      setInquiry({
+        name: '',
+        email: '',
+        phone_number: '',
+        servings: '',
+        date_needed: '',
+        cake_finish: '',
+        delivery_method: '',
+        address: '',
+        s3: '',
+      })
+      setFiles([])
+      const radioInput = document.getElementsByTagName('input')
+      for (let i = 0; i < radioInput.length; i++) {
+        if (radioInput[i].attributes[0].nodeValue === "radio") {
+          radioInput[i].checked = false
+        }
+      }
+      setLoading(false);
+      setSubmitBtn({ display: 'none' })
+      setFormMsg('*Servers temporary down. Please try again later.*')
+      setErrorMsg({ display: 'flex' })
+    }
   }
   return (
     <Layout>
@@ -190,10 +212,11 @@ export default function CakeForm() {
                 <div className="check-mark" style={submitMsg}>
                   <div><i class="fa fa-check-circle"></i></div>
                   <div className="form-msg">
-                    <p>Form was submitted!</p>
-                    <p className="form-success-msg">{formMsg}</p>
+                    <p className="form-success-msg">Thanks for submitting the form!</p>
+                    <p className="form-success-resp">{formMsg}</p>
                   </div>
                 </div>
+                <div style={errorMsg} className="error-msg"><p>{formMsg}</p></div>
               </>
           }
                 </div>
