@@ -29,6 +29,9 @@ export default function CookieForm() {
     s3: ''
   })
   const [files, setFiles] = useState([])
+  const [submitMsg, setSubmitMsg] = useState({})
+  const [submitBtn, setSubmitBtn] = useState({})
+  const [errorMsg, setErrorMsg] = useState({})
 
   const handleChange = (e) => {
     const attri = document.querySelector('.address-text')
@@ -113,17 +116,37 @@ export default function CookieForm() {
         }
       }
       setFormMsg('*Inquiry Submitted. Please allow 24-48 hours for responce.*')
+      setLoading(false);
+      setSubmitBtn({ display: 'none' })
+      setSubmitMsg({ display: 'flex' })
     } catch (error) {
+      setInquiry({ name: '',
+      email: '',
+      phone_number: '',
+      servings: '',
+      count: '',
+      date_needed: '',
+      delivery_method: '',
+      address: '',
+      s3: ''
+      })
+      setFiles([])
+      const radioInput = document.getElementsByTagName('input')
+      for (let i = 0; i < radioInput.length; i++) {
+        if (radioInput[i].attributes[0].nodeValue === "radio") {
+          radioInput[i].checked = false
+        }
+      }
       setFormMsg('*Servers temporary down. Please try again later.*')
-    }finally {
-    setLoading(false);
-  }
+      setLoading(false);
+      setSubmitBtn({ display: 'none' })
+      setErrorMsg({ display: 'flex' })
+    }
   }
 
   return (
     <Layout>
         <form action="POST" className="cookie-form" onSubmit={handleSubmit}>
-          <p className="form-success-msg">{formMsg}</p>
           <h1>COOKIE ORDER INQUIRY FORM</h1>
           <span>
             Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
@@ -192,7 +215,20 @@ export default function CookieForm() {
             <TailSpin color="red" radius={"8px"} width={"70px"}/>
             </div>
             ) :
-            <button>Submit</button>}
+              <>
+                <div className="submit-btn" style={submitBtn}>
+                <button className="btn">Submit</button>
+              </div>
+                <div className="check-mark" style={submitMsg}>
+                  <div><i class="fa fa-check-circle"></i></div>
+                  <div className="form-msg">
+                    <p className="form-success-msg">Thanks for submitting the form!</p>
+                    <p className="form-success-resp">{formMsg}</p>
+                  </div>
+                </div>
+                <div style={errorMsg} className="error-msg"><p>{formMsg}</p></div>
+              </>
+          }
           </div>
         </form>
   </Layout>
