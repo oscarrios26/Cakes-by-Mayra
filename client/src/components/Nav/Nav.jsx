@@ -5,7 +5,7 @@ export default function Nav() {
   function myFunction(e) {
     e.preventDefault()
     console.log('first')
-  var x = document.getElementById("myLinks");
+  let x = document.getElementById("myLinks");
   if (x.style.display === "block") {
     x.style.display = "none";
   } else {
@@ -22,10 +22,8 @@ export default function Nav() {
       <NavLink to="/cake-inquiry" className="form-link">CAKE ORDER INQUIRY</NavLink>
       <NavLink to="/cookie-inquiry" className="form-link">COOKIE ORDER INQUIRY</NavLink>
       </nav>
-      <nav className="nav phone-version">
-      <div class="mobile-container">
       <div class="topnav">
-        <NavLink to="/"><h2 className="nav-name">Cakes By Mayra</h2></NavLink>
+        <NavLink to="/"><p className="nav-name">Cakes By Mayra</p></NavLink>
         <div id="myLinks">
           <NavLink to="/" className="home-link">HOME</NavLink>
       <NavLink to="/cake-gallery" className="cake-gallery-link">CAKE GALLERY</NavLink>
@@ -34,11 +32,9 @@ export default function Nav() {
       <NavLink to="/cookie-inquiry" className="form-link">COOKIE ORDER INQUIRY</NavLink>
         </div>
         <a href="/" class="icon" onClick={(e)=>myFunction(e)}>
-          <i class="fa fa-bars"></i>
+          <i className="fa fa-bars"></i>
         </a>
         </div>
-        </div>
-        </nav>
       </>
   )
 }

@@ -52,21 +52,15 @@
 
 
 @media screen and (max-width: 430px) {
-  .pc-version{
+  .nav{
     display: none;
   }
   
-  .mobile-container {
-  max-width: 480px;
-  margin: auto;
-  height: 500px;
-  color: white;
-  border-radius: 10px;
-}
-
 .topnav {
   overflow: hidden;
   position: relative;
+  background-color: rgba(248, 184, 214, 0.754);
+  min-width: 430px;
 }
 
 .topnav #myLinks {
@@ -87,6 +81,7 @@
   position: absolute;
   right: 0;
   top: 0;
+  height: 100%;
 }
 
 .topnav a:hover {
@@ -100,4 +95,11 @@
   min-width: 430px;
 }
 
+.nav-name{
+  font-size: 30px;
+}
+
+.fa{
+  margin-top: 9px;
+}
 }
