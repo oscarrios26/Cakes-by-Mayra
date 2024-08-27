@@ -29,6 +29,8 @@ export default function CakeForm() {
     s3: ''
   })
   const [files, setFiles] = useState([])
+  const [submitMsg, setSubmitMsg] = useState({})
+  const [submitBtn, setSubmitBtn] = useState({})
   const handleChange = (e) => {
     const attri = document.querySelector('.address-text')
     if (e.target.value === "Pick Up") {
@@ -108,12 +110,13 @@ export default function CakeForm() {
       setFormMsg('*Servers temporary down. Please try again later.*')
     }finally {
       setLoading(false);
+      setSubmitBtn({display: 'none'})
+      setSubmitMsg({display: 'flex'})
   }
   }
   return (
     <Layout>
         <form action="POST" className="form" onSubmit={handleSubmit}>
-          <p className="form-success-msg">{formMsg}</p>
               <h1>CAKE ORDER INQUIRY FORM</h1><span>
                 Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
               </span><span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span><span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span><span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span><div className="user-data">
@@ -172,15 +175,27 @@ export default function CakeForm() {
                       </div>
                       <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file"/>
                     </div>
-                    <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
+            <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
             </div>
             {
               loading ? (
                 <div className="spinner-div">
                   <TailSpin color="red" radius={"8px"} width={"70px"}/>
                 </div>
-              ) :
-                <button>Submit</button>}
+            ) :
+              <>
+                <div className="submit-btn" style={submitBtn}>
+                <button className="btn">Submit</button>
+              </div>
+                <div className="check-mark" style={submitMsg}>
+                  <div><i class="fa fa-check-circle"></i></div>
+                  <div className="form-msg">
+                    <p>Form was submitted!</p>
+                    <p className="form-success-msg">{formMsg}</p>
+                  </div>
+                </div>
+              </>
+          }
                 </div>
           </form>
   </Layout>
