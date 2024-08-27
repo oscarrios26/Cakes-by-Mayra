@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 export default function Nav() {
   function myFunction(e) {
     e.preventDefault()
-    console.log('first')
   let x = document.getElementById("myLinks");
   if (x.style.display === "block") {
     x.style.display = "none";

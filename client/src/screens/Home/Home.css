@@ -50,6 +50,7 @@ hr{
   width: 400px;
   min-width: 50px;
   height: 300px;
+  object-fit: cover;
   padding: 10px;
 }
 
