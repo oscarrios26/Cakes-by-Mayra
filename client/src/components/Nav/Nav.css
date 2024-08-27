@@ -81,7 +81,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  height: 100%;
+  min-height: 64px;
 }
 
 .topnav a:hover {
