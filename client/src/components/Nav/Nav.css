@@ -51,7 +51,7 @@
 
 
 
-@media screen and (max-width: 430px) {
+@media screen and (max-width: 600px) {
   .nav{
     display: none;
   }
@@ -96,5 +96,11 @@
 
 .fa{
   margin-top: 9px;
+}
+}
+
+@media screen and (min-width: 600px) {
+.topnav{
+  display: none;
 }
 }

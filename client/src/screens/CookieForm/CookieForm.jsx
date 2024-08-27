@@ -122,7 +122,6 @@ export default function CookieForm() {
 
   return (
     <Layout>
-      <div className="form-parent">
         <form action="POST" className="cookie-form" onSubmit={handleSubmit}>
           <p className="form-success-msg">{formMsg}</p>
           <h1>COOKIE ORDER INQUIRY FORM</h1>
@@ -196,7 +195,6 @@ export default function CookieForm() {
             <button>Submit</button>}
           </div>
         </form>
-  </div>
   </Layout>
   )
 }

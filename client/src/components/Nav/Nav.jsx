@@ -21,7 +21,7 @@ export default function Nav() {
       <NavLink to="/cake-inquiry" className="form-link">CAKE ORDER INQUIRY</NavLink>
       <NavLink to="/cookie-inquiry" className="form-link">COOKIE ORDER INQUIRY</NavLink>
       </nav>
-      <div class="topnav">
+      <div className="topnav">
         <NavLink to="/"><p className="nav-name">Cakes By Mayra</p></NavLink>
         <div id="myLinks">
           <NavLink to="/" className="home-link">HOME</NavLink>
