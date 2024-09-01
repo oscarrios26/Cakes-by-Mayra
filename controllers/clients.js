@@ -1,25 +1,30 @@
 import Cake from "../models/cake.js";
 import Cookie from "../models/cookie.js";
-import twilio from "twilio";
+import { SinchClient } from "@sinch/sdk-core";
+import config from "../config.js";
 
-// const accountSid = process.env.TWILIO_ACCOUNT_SID;
-// const authToken = process.env.TWILIO_AUTH_TOKEN;
-// const inquirie = twilio(accountSid, authToken);
-const accountSid = "AC4c2a002505cfa2bf7c38bd6c6000cda0";
-const authToken = "b3bf4809665deeb45d0def60de21bf9e";
-const inquirie = twilio(accountSid, authToken);
+console.log(config.PROJECTID);
+
+const sinchClient = new SinchClient({
+	projectId: config.PROJECTID,
+	keyId: config.KEYID,
+	keySecret: config.KEYSECRET,
+});
 
 export const createCakeClient = async (req, res) => {
 	try {
 		const client = new Cake(req.body);
 		await client.save();
 		res.status(201).json(client);
-		const message = await inquirie.messages.create({
-			body: `You got a new inquirie created by ${req.body.name}`,
-			from: "+18559642615",
-			to: "+8179873698",
+		const response = await sinchClient.sms.batches.send({
+			sendSMSRequestBody: {
+				to: ["8179873698"],
+				from: "+12068489512",
+				body: "This is a test message using the Sinch Node.js SDK.",
+			},
 		});
-		console.log(message.body);
+
+		console.log(JSON.stringify(response));
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
