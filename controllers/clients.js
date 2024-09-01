@@ -2,8 +2,11 @@ import Cake from "../models/cake.js";
 import Cookie from "../models/cookie.js";
 import twilio from "twilio";
 
-const accountSid = process.env.TWILIO_ACCOUNT_SID;
-const authToken = process.env.TWILIO_AUTH_TOKEN;
+// const accountSid = process.env.TWILIO_ACCOUNT_SID;
+// const authToken = process.env.TWILIO_AUTH_TOKEN;
+// const inquirie = twilio(accountSid, authToken);
+const accountSid = "AC4c2a002505cfa2bf7c38bd6c6000cda0";
+const authToken = "b3bf4809665deeb45d0def60de21bf9e";
 const inquirie = twilio(accountSid, authToken);
 
 export const createCakeClient = async (req, res) => {
