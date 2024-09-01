@@ -1,11 +1,22 @@
 import Cake from "../models/cake.js";
 import Cookie from "../models/cookie.js";
+import twilio from "twilio";
+
+const accountSid = process.env.TWILIO_ACCOUNT_SID;
+const authToken = process.env.TWILIO_AUTH_TOKEN;
+const inquirie = twilio(accountSid, authToken);
 
 export const createCakeClient = async (req, res) => {
 	try {
 		const client = new Cake(req.body);
 		await client.save();
 		res.status(201).json(client);
+		const message = await inquirie.messages.create({
+			body: `You got a new inquirie created by ${req.body.name}`,
+			from: "+18559642615",
+			to: "+8179873698",
+		});
+		console.log(message.body);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
