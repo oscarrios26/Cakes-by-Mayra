@@ -1,27 +1,11 @@
 import Cake from "../models/cake.js";
 import Cookie from "../models/cookie.js";
-import { SinchClient } from "@sinch/sdk-core";
-
-const sinchClient = new SinchClient({
-	projectId: "a3d7b3a5-4dc2-4641-a941-595b834be2ed",
-	keyId: "d49c1e8d-5bde-4a17-881d-97210c3ce6c8",
-	keySecret: "C_iOLrGj-U8fWDELl.JNQfhBe8",
-});
 
 export const createCakeClient = async (req, res) => {
 	try {
 		const client = new Cake(req.body);
 		await client.save();
 		res.status(201).json(client);
-		const response = await sinchClient.sms.batches.send({
-			sendSMSRequestBody: {
-				to: ["8179873698"],
-				from: "+12068489512",
-				body: "This is a test message using the Sinch Node.js SDK.",
-			},
-		});
-
-		console.log(JSON.stringify(response));
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
