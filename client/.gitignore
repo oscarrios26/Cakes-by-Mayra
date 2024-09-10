@@ -4,7 +4,8 @@
 /node_modules
 /.pnp
 .pnp.js
-/src/services
+/src/services/apiConfig.js
+/src/services/clients.js
 
 # testing
 /coverage
