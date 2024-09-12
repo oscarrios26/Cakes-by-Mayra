@@ -1,7 +1,6 @@
 import db from "../db/connection.js";
 import Admin from "../models/admin.js";
 import bcrypt from "bcrypt";
-import Admin from "../models/admin.js";
 import { SALT_ROUNDS } from "../config.js";
 
 const insertData = async () => {
