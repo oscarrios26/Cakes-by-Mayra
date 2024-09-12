@@ -11,9 +11,9 @@ export const signIn = async (req, res) => {
 	try {
 		const { username, password } = req.body;
 		const user = await Admin.findOne({ username: username }).select(
-			"username password_digest"
+			"username password"
 		);
-		if (await bcrypt.compare(password, user.password_digest)) {
+		if (await bcrypt.compare(password, user.password)) {
 			const payload = {
 				id: user._id,
 				username: user.username,
