@@ -1,30 +1,11 @@
 import Admin from "../models/admin.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { SALT_ROUNDS, TOKEN_KEY, USERNAME, PASSWORD } from "../config.js";
+import { TOKEN_KEY } from "../config.js";
 
-export const signUp = async (req, res) => {
-	try {
-		const password_digest = await bcrypt.hash(PASSWORD, SALT_ROUNDS);
-		const user = new Admin({
-			username: USERNAME,
-			password_digest,
-		});
-
-		await user.save();
-
-		const payload = {
-			id: user._id,
-			username: user.username,
-			exp: parseInt(exp.getTime() / 1000),
-		};
-
-		const token = jwt.sign(payload, TOKEN_KEY);
-		res.status(201).json({ token });
-	} catch (error) {
-		res.status(400).json({ error: error.message });
-	}
-};
+const today = new Date();
+const exp = new Date(today);
+exp.setDate(today.getDate() + 30);
 
 export const signIn = async (req, res) => {
 	try {
