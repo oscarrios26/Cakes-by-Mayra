@@ -14,9 +14,8 @@ const signUp = async () => {
 		});
 
 		await user.save();
-		res.status(201);
 	} catch (error) {
-		res.status(400).json({ error: error.message });
+		throw error;
 	}
 };
 
