@@ -7,7 +7,7 @@ const signUp = async () => {
 		const username = process.env.username;
 		const password = process.env.password;
 		const password_digest = await bcrypt.hash(password, +SALT_ROUNDS);
-		Admin.insertMany({
+		Admin.insert({
 			username,
 			password: password_digest,
 		});
