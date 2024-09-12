@@ -3,8 +3,7 @@ import Admin from "../models/admin.js";
 import bcrypt from "bcrypt";
 import { SALT_ROUNDS } from "../config.js";
 
-const insertData = async () => {
-	await db.dropDatabase();
+const signUp = async () => {
 	try {
 		const username = process.env.username;
 		const password = process.env.password;
@@ -19,7 +18,6 @@ const insertData = async () => {
 	} catch (error) {
 		res.status(400).json({ error: error.message });
 	}
-	db.close();
 };
 
-insertData();
+signUp();
