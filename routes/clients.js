@@ -1,9 +1,7 @@
 import { Router } from "express";
 import * as controllers from "../controllers/clients.js";
-import * as controllers from "../controllers/admin.js";
 
 const router = Router();
-router.post("/sign-in", controllers.signIn);
 
 router.post("/cake-clients", controllers.createCakeClient);
 router.get("/cake-clients", controllers.getCakeClients);
