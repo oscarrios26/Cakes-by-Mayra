@@ -3,8 +3,7 @@ import * as controllers from "../controllers/clients.js";
 import * as controllers from "../controllers/admin.js";
 
 const router = Router();
-router.post("/sign-up", controllers.signUp);
-router.post("/sign-up", controllers.signIn);
+router.post("/sign-in", controllers.signIn);
 
 router.post("/cake-clients", controllers.createCakeClient);
 router.get("/cake-clients", controllers.getCakeClients);

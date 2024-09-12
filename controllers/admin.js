@@ -1,14 +1,13 @@
 import Admin from "../models/admin.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { SALT_ROUNDS, TOKEN_KEY } from "../config.js";
+import { SALT_ROUNDS, TOKEN_KEY, USERNAME, PASSWORD } from "../config.js";
 
 export const signUp = async (req, res) => {
 	try {
-		const { username, password } = req.body;
-		const password_digest = await bcrypt.hash(password, SALT_ROUNDS);
+		const password_digest = await bcrypt.hash(PASSWORD, SALT_ROUNDS);
 		const user = new Admin({
-			username,
+			username: USERNAME,
 			password_digest,
 		});
 
