@@ -11,6 +11,7 @@ const signUp = async () => {
 			username,
 			password: password_digest,
 		});
+		console.log(password_digest);
 	} catch (error) {
 		throw error;
 	}
