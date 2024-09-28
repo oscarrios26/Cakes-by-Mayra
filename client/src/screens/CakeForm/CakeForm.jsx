@@ -219,7 +219,7 @@ export default function CakeForm() {
                 <div style={errorMsg} className="error-msg"><p>{formMsg}</p></div>
               </>
           }
-                </div>
+              </div>
           </form>
   </Layout>
   )
