@@ -31,6 +31,14 @@ const CookieClient = new Schema(
 		s3: {
 			type: [String],
 		},
+		is_open: {
+			type: Boolean,
+			default: false,
+		},
+		is_deleted: {
+			type: Boolean,
+			default: false,
+		},
 	},
 	{ timestamps: true }
 );
