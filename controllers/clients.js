@@ -13,7 +13,7 @@ export const createCakeClient = async (req, res) => {
 
 export const getCakeClients = async (req, res) => {
 	try {
-		const clients = await Cake.find();
+		const clients = await Cake.find({ is_deleted: false });
 		res.json(clients);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
@@ -71,7 +71,7 @@ export const createCookieClient = async (req, res) => {
 
 export const getCookieClients = async (req, res) => {
 	try {
-		const clients = await Cookie.find();
+		const clients = await Cookie.find({ is_deleted: false });
 		res.status(200).json(clients);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
