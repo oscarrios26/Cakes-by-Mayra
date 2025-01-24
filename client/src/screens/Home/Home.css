@@ -3,6 +3,7 @@
   flex-direction: column;
   max-width: 1300px;
   min-width: 430px;
+  min-height: 100vh;
   margin: 0 auto;
   background-color: rgba(248, 199, 222, 0.8); 
   padding-left: 25px;

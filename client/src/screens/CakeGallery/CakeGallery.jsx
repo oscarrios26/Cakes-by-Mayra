@@ -2,6 +2,7 @@ import AWS from 'aws-sdk'
 import './CakeGallery.css'
 import { useEffect, useState } from 'react';
 import Layout from '../../components/Layout/Layout'
+
 export default function CakeGallery() {
   const [cakePics, setCakePics] = useState([])
 
