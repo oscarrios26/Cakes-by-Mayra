@@ -1,7 +1,8 @@
-import Layout from "../../components/Layout/Layout"
-import AWS from 'aws-sdk'
-import { useEffect, useState } from 'react';
 import "./Home.css"
+import { useEffect, useState } from 'react';
+import AWS from 'aws-sdk'
+import Layout from "../../components/Layout/Layout"
+
 
 export default function Home() {
   const [pictures, setPictures] = useState([])
@@ -34,13 +35,11 @@ export default function Home() {
           Thanks for visiting Cakes by Mayra, home bakery located in Arlington, TX where you can order custom cookies and cakes.
         </span>
           <hr />
-        {/* <div className="home-pics-div"> */}
           <div className='home-pics-div'>
-      {pictures.map((pic, key) => (
+      {pictures.map((pic) => (
         <img src={`${process.env.REACT_APP_HOME_PREFIX}/${pic.Key}`} alt='cookie' className='img-pics' key={pic.Key}/>
       ))}
       </div>
-        {/* </div> */}
       </div>
     </Layout>
   )

@@ -30,7 +30,7 @@ export default function CookieGallery() {
       <div className='img-container'>
         <span className='gallery-span'>Cookie Gallery</span>
     <div className='img-flex-container'>
-      {cookiePics.map((pic, key) => (
+      {cookiePics.map((pic) => (
         <img src={`${process.env.REACT_APP_COOKIES_PREFIX}/${pic.Key.slice(17)}`} alt='cookie' className='img-pics' key={pic.Key}/>
       ))}
       </div>

@@ -1,11 +1,11 @@
 import "./CakeForm.css"
 import { useRef } from 'react';
-import Layout from "../../components/Layout/Layout"
 import { useState } from "react"
 import { createCakeClient } from "../../services/clients";
 import { GoFileSubmodule } from "react-icons/go";
-import randomstring from "randomstring";
 import { TailSpin } from "react-loader-spinner";
+import Layout from "../../components/Layout/Layout"
+import randomstring from "randomstring";
 import AWS from 'aws-sdk'
 
 export default function CakeForm() {
@@ -192,7 +192,6 @@ export default function CakeForm() {
                           <ul>
                             <li>{file.name}</li>
                           </ul>
-
                         ))}
                       </div>
                       <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file"/>
