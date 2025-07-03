@@ -37,7 +37,7 @@ export default function Home() {
           <hr />
           <div className='home-pics-div'>
       {pictures.map((pic) => (
-        <img src={`${process.env.REACT_APP_HOME_PREFIX}/${pic.Key}`} alt='cookies' className='img-pics-home' key={pic.Key}/>
+        <img src={`${process.env.REACT_APP_HOME_PREFIX}/${pic.Key}`} alt='cookies' className='img-pics' key={pic.Key}/>
       ))}
       </div>
       </div>
