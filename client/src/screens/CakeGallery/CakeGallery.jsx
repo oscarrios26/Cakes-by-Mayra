@@ -32,7 +32,7 @@ export default function CakeGallery() {
         <span className='gallery-span'>Cake Gallery</span>
     <div className='img-flex-container'>
       {cakePics.map((pic) => (
-        <img src={`${process.env.REACT_APP_CAKES_PREFIX}/${pic.Key.slice(15)}`} alt='cake' className='img-pics'key={pic.Key}/>
+        <img src={`${process.env.REACT_APP_CAKES_PREFIX}/${pic.Key.slice(15)}`} alt='cakes' className='img-pics'key={pic.Key}/>
       ))}
         </div>
     </div>

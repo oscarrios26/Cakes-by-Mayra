@@ -1,7 +1,8 @@
-import AWS from 'aws-sdk'
 import './CookieGallery.css'
-import { useEffect, useState } from 'react';
 import Layout from '../../components/Layout/Layout'
+import { useEffect, useState } from 'react';
+import AWS from 'aws-sdk'
+
 export default function CookieGallery() {
   const [cookiePics, setCookiePics] = useState([])
 
@@ -31,7 +32,7 @@ export default function CookieGallery() {
         <span className='gallery-span'>Cookie Gallery</span>
     <div className='img-flex-container'>
       {cookiePics.map((pic) => (
-        <img src={`${process.env.REACT_APP_COOKIES_PREFIX}/${pic.Key.slice(17)}`} alt='cookie' className='img-pics' key={pic.Key}/>
+        <img src={`${process.env.REACT_APP_COOKIES_PREFIX}/${pic.Key.slice(17)}`} alt='cookies' className='img-pics' key={pic.Key}/>
       ))}
       </div>
     </div>

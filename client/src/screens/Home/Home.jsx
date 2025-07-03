@@ -1,7 +1,7 @@
 import "./Home.css"
+import Layout from "../../components/Layout/Layout"
 import { useEffect, useState } from 'react';
 import AWS from 'aws-sdk'
-import Layout from "../../components/Layout/Layout"
 
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
           <hr />
           <div className='home-pics-div'>
       {pictures.map((pic) => (
-        <img src={`${process.env.REACT_APP_HOME_PREFIX}/${pic.Key}`} alt='cookie' className='img-pics' key={pic.Key}/>
+        <img src={`${process.env.REACT_APP_HOME_PREFIX}/${pic.Key}`} alt='cookies' className='img-pics-home' key={pic.Key}/>
       ))}
       </div>
       </div>

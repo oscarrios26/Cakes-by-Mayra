@@ -14,7 +14,7 @@ export const createCakeClient = async (req, res) => {
 export const getCakeClients = async (req, res) => {
 	try {
 		const clients = await Cake.find({ is_deleted: false });
-		res.json(clients);
+		res.status(200).json(clients);
 	} catch (error) {
 		res.status(500).json({ error: error.message });
 	}
