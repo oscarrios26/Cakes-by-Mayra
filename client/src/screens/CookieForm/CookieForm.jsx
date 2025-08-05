@@ -160,7 +160,7 @@ export default function CookieForm() {
             <label htmlFor="email">Email*</label>
             <input type="email" autoComplete className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange}/>
             <label htmlFor="number">Phone Number*</label>
-            <input type="text" className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
+            <input type="text" autoComplete className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
             <fieldset>
           <legend>Amount of cookies* (minimun 1 dozed)</legend>
           <div>
@@ -174,7 +174,7 @@ export default function CookieForm() {
           <div>
               <input type="radio" id="custom-amount" name="servings" value="custom-amount" onChange={handleChange} required/>
               <label htmlFor="custom-amount">Dozen amount</label>
-                <input type="text" id="custom-amount" className="amount-text" name="count" value={inquiry.count} onChange={handleChange}/>
+                <input type="text" autoComplete className="amount-text" name="count" value={inquiry.count} onChange={handleChange}/>
           </div>
           </fieldset>
               <label htmlFor="date">Date needed*</label>

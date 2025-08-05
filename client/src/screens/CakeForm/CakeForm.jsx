@@ -143,11 +143,11 @@ export default function CakeForm() {
                 Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
               </span><span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span><span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span><span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span><div className="user-data">
                   <label htmlFor="name">Name*</label>
-                  <input type="text" className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
+                  <input type="text" autoComplete className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
                   <label htmlFor="email">Email*</label>
                   <input type="email" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange} />
                   <label htmlFor="number">Phone Number*</label>
-                  <input type="text" className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
+                  <input type="text" autoComplete className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
                   <label htmlFor="servings">Amount of servings*</label>
                   <input type="number" id="servings" name="servings" min="1" max="300" value={inquiry.servings} required onChange={handleChange}></input>
                   <label htmlFor="date">Date needed*</label>
@@ -180,7 +180,7 @@ export default function CakeForm() {
                     <div>
                       <input type="radio" id="delivery" name="delivery_method" value="Delivery" onChange={handleChange} required />
                       <label htmlFor="delivery">Delivery</label>
-                      <input type="text" placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text" id="address-input" />
+                      <input type="text" autoComplete placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text" id="address-input" />
                     </div>
                   </fieldset>
                   <div className="files">
