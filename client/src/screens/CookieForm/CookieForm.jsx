@@ -156,9 +156,9 @@ export default function CookieForm() {
           <span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span>
           <div className="user-data">
             <label htmlFor="name">Name*</label>
-            <input type="text" className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange}/>
+            <input type="text" autoComplete className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange}/>
             <label htmlFor="email">Email*</label>
-            <input type="email" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange}/>
+            <input type="email" autoComplete className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange}/>
             <label htmlFor="number">Phone Number*</label>
             <input type="text" className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
             <fieldset>
@@ -188,7 +188,7 @@ export default function CookieForm() {
           <div>
               <input type="radio" id="delivery" name="delivery_method" value="Delivery" onChange={handleChange} required/>
                 <label htmlFor="delivery">Delivery</label>
-                <input type="text" placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text"/>
+                <input type="text" autoComplete placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text"/>
           </div>
           </fieldset>
             <div className="files">
