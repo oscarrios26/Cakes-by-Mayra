@@ -136,6 +136,7 @@ export default function CakeForm() {
       setErrorMsg({ display: 'flex' })
     }
   }
+  
   return (
     <Layout>
         <form action="POST" className="form" onSubmit={handleSubmit}>
