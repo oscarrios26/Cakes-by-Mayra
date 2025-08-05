@@ -145,7 +145,7 @@ export default function CakeForm() {
                   <label htmlFor="name">Name*</label>
                   <input type="text" autocomplete="off"  className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
                   <label htmlFor="email">Email*</label>
-                  <input type="email" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange} />
+                  <input type="email" autocomplete="off" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange} />
                   <label htmlFor="number">Phone Number*</label>
                   <input type="text" autocomplete="off"  className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
                   <label htmlFor="servings">Amount of servings*</label>
