@@ -2,6 +2,7 @@ import "./CakeForm.css"
 import { useRef } from 'react';
 import { useState } from "react"
 import { createCakeClient } from "../../services/clients";
+import { errorLog } from "../../services/apiConfig";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import Layout from "../../components/Layout/Layout"
@@ -10,11 +11,11 @@ import AWS from 'aws-sdk'
 
 export default function CakeForm() {
   const inputRef = useRef(null)
-    const s3 = new AWS.S3({
+  const s3 = new AWS.S3({
     accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID,
     secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY,
     region: process.env.REACT_APP_REGION
-    });
+  });
   const [loading, setLoading] = useState(false);
   const [formMsg, setFormMsg] = useState("")
   const [inquiry, setInquiry] = useState({
@@ -44,7 +45,7 @@ export default function CakeForm() {
     }
     setInquiry({
       ...inquiry,
-      [e.target.name] : e.target.value
+      [e.target.name]: e.target.value
     })
   }
 
@@ -53,17 +54,17 @@ export default function CakeForm() {
     setFiles([...files, ...allFiles])
   }
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const fileName = []
     try {
       setLoading(true);
       files.forEach(async (file) => {
-        let today = new Date();
-        let date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        let time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        let dateTime = date + "-" + time;
-        let randomStr = randomstring.generate(20);
+        const today = new Date();
+        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
+        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+        const dateTime = date + "-" + time;
+        const randomStr = randomstring.generate(20);
         fileName.push(`${inquiry.email}/${randomStr}/${dateTime}`)
         const params = {
           Bucket: 'cakes-by-mayra-clients/cakes',
@@ -88,7 +89,6 @@ export default function CakeForm() {
         s3: fileName
       }
       await createCakeClient(userData)
-      
       setInquiry({
         name: '',
         email: '',
@@ -108,9 +108,10 @@ export default function CakeForm() {
         }
       }
       setFormMsg('*Inquiry Submitted. Please allow 24-48 hours for responce.*')
-      setLoading(false);
       setSubmitBtn({ display: 'none' })
       setSubmitMsg({ display: 'flex' })
+      setLoading(false);
+
     } catch (error) {
       setInquiry({
         name: '',
@@ -134,80 +135,82 @@ export default function CakeForm() {
       setSubmitBtn({ display: 'none' })
       setFormMsg('*Servers temporary down. Please try again later.*')
       setErrorMsg({ display: 'flex' })
+      await errorLog({ error_message: `An error occurred: ${error.message}`, name: inquiry.name, email: inquiry.email });
     }
+
   }
   return (
     <Layout>
-        <form action="POST" className="form" onSubmit={handleSubmit}>
-              <h1>CAKE ORDER INQUIRY FORM</h1><span>
-                Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
-              </span><span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span><span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span><span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span><div className="user-data">
-                  <label htmlFor="name">Name*</label>
-                  <input type="text" autocomplete="off"  className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
-                  <label htmlFor="email">Email*</label>
-                  <input type="email" autocomplete="off" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange} />
-                  <label htmlFor="number">Phone Number*</label>
-                  <input type="text" autocomplete="off"  className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
-                  <label htmlFor="servings">Amount of servings*</label>
-                  <input type="number" id="servings" name="servings" min="1" max="300" value={inquiry.servings} required onChange={handleChange}></input>
-                  <label htmlFor="date">Date needed*</label>
-                  <input type="date" id="date" required name="date_needed" value={inquiry.date_needed} onChange={handleChange} />
-                  <fieldset>
-                    <legend>Cake finish*</legend>
-                    <div>
-                      <input type="radio" id="butter-cream" name="cake_finish" value="Butter Cream" onChange={handleChange} required />
-                      <label htmlFor="butter-cream">Butter Cream</label>
-                    </div>
-                    <div>
-                      <input type="radio" id="whipe-cream" name="cake_finish" value="Whipped Cream" onChange={handleChange} required />
-                      <label htmlFor="whipe-cream">Whipped Cream</label>
-                    </div>
-                    <div>
-                      <input type="radio" id="fondant" name="cake_finish" value="Fondant" onChange={handleChange} required />
-                      <label htmlFor="fondant">Fondant</label>
-                    </div>
-                    <div>
-                      <input type="radio" id="unsure" name="cake_finish" value="Unsure/Multiple" onChange={handleChange} required />
-                      <label htmlFor="unsure">Unsure/Multiple</label>
-                    </div>
-                  </fieldset>
-                  <fieldset>
-                    <legend>Will you be picking up your order or would you like delivery?*</legend>
-                    <div>
-                      <input type="radio" id="pickup" name="delivery_method" value="Pick Up" onChange={handleChange} required />
-                      <label htmlFor="pickup">Pick Up</label>
-                    </div>
-                    <div>
-                      <input type="radio" id="delivery" name="delivery_method" value="Delivery" onChange={handleChange} required />
-                      <label htmlFor="delivery">Delivery</label>
-                      <input type="text" autocomplete="off"  placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text" id="address-input" />
-                    </div>
-                  </fieldset>
-                  <div className="files">
-                    <p className="file-text"> Design* (please include pictures for reference)</p>
-                    <div className="file-flexdiv">
-                      <label htmlFor="file"><GoFileSubmodule className="file-label" /></label>
-                      <div className="file-list">
-                        {files.map(file => (
-                          <ul>
-                            <li>{file.name}</li>
-                          </ul>
-                        ))}
-                      </div>
-                      <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file"/>
-                    </div>
-            <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
+      <form action="POST" className="form" onSubmit={handleSubmit}>
+        <h1>CAKE ORDER INQUIRY FORM</h1><span>
+          Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
+        </span><span>After submitting your inquiry please allow 24 to 48 hours for a follow up. </span><span>All orders must be picked up in Arlington, Texas 76010. Delivery may be available, depending on availability.</span><span>A 25% deposit is required to place your order. The remaining amount is due at the time of pick up. Deposit is non refundable in case of cancellation.</span><div className="user-data">
+          <label htmlFor="name">Name*</label>
+          <input type="text" autocomplete="off" className="text" id="name" value={inquiry.name} name="name" required onChange={handleChange} />
+          <label htmlFor="email">Email*</label>
+          <input type="email" autocomplete="off" className="text" id="email" required value={inquiry.email} name="email" onChange={handleChange} />
+          <label htmlFor="number">Phone Number*</label>
+          <input type="text" autocomplete="off" className="text" id="number" required value={inquiry.phone_number} name="phone_number" onChange={handleChange} />
+          <label htmlFor="servings">Amount of servings*</label>
+          <input type="number" id="servings" name="servings" min="1" max="300" value={inquiry.servings} required onChange={handleChange}></input>
+          <label htmlFor="date">Date needed*</label>
+          <input type="date" id="date" required name="date_needed" value={inquiry.date_needed} onChange={handleChange} />
+          <fieldset>
+            <legend>Cake finish*</legend>
+            <div>
+              <input type="radio" id="butter-cream" name="cake_finish" value="Butter Cream" onChange={handleChange} required />
+              <label htmlFor="butter-cream">Butter Cream</label>
             </div>
-            {
-              loading ? (
-                <div className="spinner-div">
-                  <TailSpin color="red" radius={"8px"} width={"70px"}/>
-                </div>
+            <div>
+              <input type="radio" id="whipe-cream" name="cake_finish" value="Whipped Cream" onChange={handleChange} required />
+              <label htmlFor="whipe-cream">Whipped Cream</label>
+            </div>
+            <div>
+              <input type="radio" id="fondant" name="cake_finish" value="Fondant" onChange={handleChange} required />
+              <label htmlFor="fondant">Fondant</label>
+            </div>
+            <div>
+              <input type="radio" id="unsure" name="cake_finish" value="Unsure/Multiple" onChange={handleChange} required />
+              <label htmlFor="unsure">Unsure/Multiple</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Will you be picking up your order or would you like delivery?*</legend>
+            <div>
+              <input type="radio" id="pickup" name="delivery_method" value="Pick Up" onChange={handleChange} required />
+              <label htmlFor="pickup">Pick Up</label>
+            </div>
+            <div>
+              <input type="radio" id="delivery" name="delivery_method" value="Delivery" onChange={handleChange} required />
+              <label htmlFor="delivery">Delivery</label>
+              <input type="text" autocomplete="off" placeholder="address" name="address" value={inquiry.address} ref={inputRef} onChange={handleChange} className="address-text" id="address-input" />
+            </div>
+          </fieldset>
+          <div className="files">
+            <p className="file-text"> Design* (please include pictures for reference)</p>
+            <div className="file-flexdiv">
+              <label htmlFor="file"><GoFileSubmodule className="file-label" /></label>
+              <div className="file-list">
+                {files.map(file => (
+                  <ul>
+                    <li>{file.name}</li>
+                  </ul>
+                ))}
+              </div>
+              <input type="file" multiple name="files" accept="image/*" onChange={handleFile} id="file" />
+            </div>
+            <small>If your picture file sizes are too big, email the pictures to cakesbymayra@gmail.com</small>
+          </div>
+          {
+            loading ? (
+              <div className="spinner-div">
+                <TailSpin color="red" radius={"8px"} width={"70px"} />
+              </div>
             ) :
               <>
                 <div className="submit-btn" style={submitBtn}>
-                <button className="btn">Submit</button>
-              </div>
+                  <button className="btn">Submit</button>
+                </div>
                 <div className="check-mark" style={submitMsg}>
                   <div><i class="fa fa-check-circle"></i></div>
                   <div className="form-msg">
@@ -218,8 +221,8 @@ export default function CakeForm() {
                 <div style={errorMsg} className="error-msg"><p>{formMsg}</p></div>
               </>
           }
-              </div>
-          </form>
-  </Layout>
+        </div>
+      </form>
+    </Layout>
   )
 }
