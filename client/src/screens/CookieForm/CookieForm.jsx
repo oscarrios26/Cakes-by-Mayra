@@ -83,9 +83,9 @@ export default function CookieForm() {
           Key: `${inquiry.email}/${randomStr}/${dateTime}`,
           Body: file
         };
-        await s3.upload(params, function (error, data) {
+        await s3.upload(params, async function (error, data) {
           if (error) {
-            throw error
+            await errorLog({ error_message: `An error occurred: ${error.message}`, name: inquiry.name, email: inquiry.email });
           }
         }).promise()
       })
