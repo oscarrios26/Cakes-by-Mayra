@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 export const MONGODB_URI =
   process.env.PROD_MONGODB || "mongodb://127.0.0.1:27017/cakes-by-mayra";
 
-mongoose.set("returnOriginal", 'after');
+mongoose.set("returnOriginal", false);
 
 async function connectDB() {
   try {
