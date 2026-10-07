@@ -7,7 +7,13 @@ const api = axios.create({
       : "http://localhost:3000/api",
 });
 
-const errorLog = async (message) => {
+interface ErrorLog {
+  error_message: string,
+  name: string,
+  email: string
+}
+
+const errorLog = async (message: ErrorLog) => {
   try {
     const response = await api.post('/error-logs/', message);
     return response.data;
