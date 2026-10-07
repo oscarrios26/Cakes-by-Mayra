@@ -1,9 +1,7 @@
 import Admin from "../models/admin.js";
-import Mongodb from "../models/Mongodb.js";
 import ErrorLogs from "../models/ErrorLogs.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import axios from "axios";
 import { TOKEN_KEY } from "../config.js";
 
 const today = new Date();
@@ -43,21 +41,3 @@ export const createErrorLog = async (req, res) => {
   }
 };
 
-export const createMongoLog = async (req, res) => {
-  try {
-    const mongoLog = new Mongodb(req.body);
-    await mongoLog.save();
-    res.status(201).json(mongoLog);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-export const mongodbErrorLog = async (message) => {
-  try {
-    const response = await axios.post('/mongodb-error-logs/', message);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-};
