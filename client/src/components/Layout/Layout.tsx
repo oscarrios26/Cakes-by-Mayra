@@ -1,12 +1,19 @@
-import Footer from "../Footer/Footer"
-import Nav from "../Nav/Nav"
+import { type ReactNode } from "react";
+import Footer from "../Footer/Footer";
+import Nav from "../Nav/Nav";
 
-export default function Layout({children}) {
+interface LayoutProps {
+  children: ReactNode;
+}
+
+export default function Layout({ children }: LayoutProps) {
   return (
-    <div >
+    <div className="app-layout">
       <Nav />
-      <div>{children}</div>
-      <Footer/>
+      <main className="main-content">
+        {children}
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }

@@ -5,14 +5,7 @@ const ErrorLogs = new Schema(
   {
     error_message: {
       type: String,
-    },
-    name: {
-      type: String,
-    },
-    email: {
-      type: String,
-      match: /.+\@.+\..+/,
-    },
+    }
   },
   { timestamps: true }
 );

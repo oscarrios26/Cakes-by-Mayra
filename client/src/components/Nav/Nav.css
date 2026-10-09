@@ -1,108 +1,108 @@
-.nav{
+.name,
+.home-link,
+.cake-gallery-link,
+.cookie-gallery-link,
+.form-link {
+  text-decoration: none;
+  color: #ffffff;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.home-link:hover,
+.cake-gallery-link:hover,
+.cookie-gallery-link:hover,
+.form-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.nav {
   display: flex;
   justify-content: space-around;
-  align-items: end;
-  height:70px;
-  min-width: 430px;
+  align-items: flex-end;
+  height: 70px;
+  width: 100%;
   background-color: rgba(248, 184, 214, 0.754);
-  padding-bottom: 5px;
+  padding-bottom: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  .name {
+    font-size: 2rem;
+    font-weight: bold;
+  }
 }
 
-.name{
-  font-size: 2rem;
-  text-decoration: none;
- color:  #fff;
+.topnav {
+  display: none;
 }
-.home-link{
-  text-decoration: none;
- color:  #fff;
-}
-
-.cake-gallery-link{
-  text-decoration: none;
- color:  #fff;
-}
-
-.cookie-gallery-link{
-  text-decoration: none;
- color:  #fff;
-}
-
-.form-link{
-  text-decoration: none;
- color:  #fff;
-}
-
-.home-link:hover{
-  text-decoration: underline;
-}
-
-.cake-gallery-link:hover{
-  text-decoration: underline;
-}
-
-.cookie-gallery-link:hover{
-  text-decoration: underline;
-}
-
-.form-link:hover{
-  text-decoration: underline;
-}
-
-
 
 @media screen and (max-width: 988px) {
-  .nav{
+  .nav {
     display: none;
   }
-  
-.topnav {
-  overflow: hidden;
-  position: relative;
-  background-color: rgba(248, 184, 214, 0.754);
-  min-width: 430px;
-}
 
-.topnav #myLinks {
-  display: none;
-}
+  .topnav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(248, 184, 214, 0.754);
+    width: 100%;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 
-.topnav a {
-  color: white;
-  padding: 14px 16px;
-  text-decoration: none;
-  font-size: 17px;
-  display: block;
-}
+    a:first-child {
+      text-decoration: none;
+    }
 
-.topnav a.icon {
-  background: rgb(236, 140, 190);
-  display: block;
-  position: absolute;
-  right: 0;
-  top: 0;
-  min-height: 64px;
-  width: 60px;
-}
+    .nav-name {
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin: 0;
+      padding: 16px;
+      font-weight: bold;
+    }
 
-.active {
-  background-color: rgba(248, 184, 214, 0.754);
-  color: white;
-  min-width: 430px;
-}
+    #myLinks {
+      width: 100%;
+      background-color: rgba(244, 169, 203, 0.95);
 
-.nav-name{
-  font-size: 30px;
-}
+      a {
+        display: block;
+        padding: 14px 20px;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
-.fa{
-  margin-top: 9px;
-  margin-left: 5px;
-}
-}
+        &:last-child {
+          border-bottom: none;
+        }
 
-@media screen and (min-width: 988px) {
-.topnav{
-  display: none;
-}
+        &.active {
+          background-color: rgba(244, 169, 203, 0.95);
+          font-weight: bold;
+        }
+      }
+    }
+
+    a.icon {
+      background-color: rgba(244, 169, 203, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 60px;
+      width: 60px;
+      padding: 0;
+      cursor: pointer;
+      color: white;
+
+      .fa {
+        font-size: 1.3rem;
+        margin: 0;
+        color: white
+      }
+    }
+  }
 }

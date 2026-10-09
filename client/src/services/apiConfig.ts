@@ -9,8 +9,6 @@ const api = axios.create({
 
 interface ErrorLog {
   error_message: string,
-  name: string,
-  email: string
 }
 
 const errorLog = async (message: ErrorLog) => {
