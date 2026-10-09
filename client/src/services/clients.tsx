@@ -1,6 +1,18 @@
 import { api } from "./apiConfig";
 
-export const createCakeClient = async (post) => {
+interface CakeClient {
+  name: string,
+  email: string,
+  phone_number: string,
+  servings: string,
+  date_needed: string,
+  cake_finish: string,
+  delivery_method: string,
+  address: string,
+  s3: string[]
+}
+
+export const createCakeClient = async (post: CakeClient) => {
   try {
     const response = await api.post(`/cake-clients`, post);
     return response.data;
@@ -18,7 +30,7 @@ export const getCakeClients = async () => {
   }
 };
 
-export const getCakeClient = async (id) => {
+export const getCakeClient = async (id: string) => {
   try {
     const response = await api.get(`/cake-clients/${id}`);
     return response.data;
@@ -27,7 +39,7 @@ export const getCakeClient = async (id) => {
   }
 };
 
-export const updateCakeClient = async (id, body) => {
+export const updateCakeClient = async (id: string, body: CakeClient) => {
   try {
     const responce = await api.put(`cake-clients/${id}`, body);
     return responce.data;
@@ -36,7 +48,7 @@ export const updateCakeClient = async (id, body) => {
   }
 };
 
-export const deleteCakeClient = async (id) => {
+export const deleteCakeClient = async (id: string) => {
   try {
     const response = await api.delete(`/cake-clients/${id}`);
     return response.data;
@@ -47,7 +59,19 @@ export const deleteCakeClient = async (id) => {
 
 ///////////////////////////////////////////////////////////
 
-export const createCookieClient = async (post) => {
+interface CookieClient {
+  name: string,
+  email: string,
+  phone_number: string,
+  servings: string,
+  count: string,
+  date_needed: string,
+  delivery_method: string,
+  address: string,
+  s3: string[]
+}
+
+export const createCookieClient = async (post: CookieClient) => {
   try {
     const response = await api.post(`/cookie-clients`, post);
     return response.data;
@@ -65,7 +89,7 @@ export const getCookieClients = async () => {
   }
 };
 
-export const getCookieClient = async (id) => {
+export const getCookieClient = async (id: string) => {
   try {
     const response = await api.get(`/cookie-clients/${id}`);
     return response.data;
@@ -74,7 +98,7 @@ export const getCookieClient = async (id) => {
   }
 };
 
-export const updateCookieClient = async (id, body) => {
+export const updateCookieClient = async (id: string, body: CookieClient) => {
   try {
     const responce = await api.put(`cookie-clients/${id}`, body);
     return responce.data;
@@ -83,7 +107,7 @@ export const updateCookieClient = async (id, body) => {
   }
 };
 
-export const deleteCookieClient = async (id) => {
+export const deleteCookieClient = async (id: string) => {
   try {
     const response = await api.delete(`/cookie-clients/${id}`);
     return response.data;

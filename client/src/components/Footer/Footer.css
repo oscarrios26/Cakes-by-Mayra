@@ -1,19 +1,21 @@
-.footer-div{
+.footer-div {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 20px;
   height: 70px;
   background-color: rgba(248, 184, 214, 0.754);
   width: 100%;
-  min-width: 430px;
 }
 
-.ig-logo{
-  width: 65px;
-  height: 50px;
+.footer-div a {
+  display: flex;
+  align-items: center;
 }
 
-.tiktok-logo{
-  width: 65px;
-  margin-left: 8px;
+.ig-logo,
+.tiktok-logo {
+  width: 45px;
+  height: auto;
+  object-fit: contain;
 }
