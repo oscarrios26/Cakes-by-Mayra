@@ -10,12 +10,12 @@ const s3 = new AWS.S3({
   region: process.env.REACT_APP_REGION || ''
 });
 
-interface CookieGallery {
+interface CookiePictures {
   Key: string;
 }
 
 export default function CookieGallery() {
-  const [cookiePics, setCookiePics] = useState<CookieGallery[]>([])
+  const [cookiePics, setCookiePics] = useState<CookiePictures[]>([])
 
   useEffect(() => {
 
@@ -27,7 +27,7 @@ export default function CookieGallery() {
         }
         const listedObjects = await s3.listObjectsV2(listParams).promise()
         if (listedObjects && listedObjects.Contents) {
-          const formattedCookiePics: CookieGallery[] = listedObjects.Contents
+          const formattedCookiePics: CookiePictures[] = listedObjects.Contents
             .filter(item => item.Key !== listParams.Prefix)
             .map(item => ({ Key: item.Key! }))
           setCookiePics(formattedCookiePics)
