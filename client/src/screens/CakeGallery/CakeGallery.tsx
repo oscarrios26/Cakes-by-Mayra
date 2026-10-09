@@ -10,12 +10,12 @@ const s3 = new AWS.S3({
   region: process.env.REACT_APP_REGION || ''
 });
 
-interface CakeGallery {
+interface CakePictures {
   Key: string;
 }
 
 export default function CakeGallery() {
-  const [cakePics, setCakePics] = useState<CakeGallery[]>([])
+  const [cakePics, setCakePics] = useState<CakePictures[]>([])
 
   useEffect(() => {
     async function listObject() {
@@ -26,7 +26,7 @@ export default function CakeGallery() {
         }
         const listedObjects = await s3.listObjectsV2(listParams).promise()
         if (listedObjects && listedObjects.Contents) {
-          const formattedCakePics: CakeGallery[] = listedObjects.Contents
+          const formattedCakePics: CakePictures[] = listedObjects.Contents
             .filter(item => item.Key !== listParams.Prefix)
             .map(item => ({ Key: item.Key! }))
           setCakePics(formattedCakePics)
