@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Home Container & Base Layout
+   ========================================================================== */
 .home-container {
   display: flex;
   flex-direction: column;
@@ -15,12 +18,18 @@ hr {
   margin: 0 auto;
   height: 1px;
   border: none;
-  border-top: 1px solid #000000;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  /* Softened from solid black for a cleaner feel */
 }
 
+/* ==========================================================================
+   Header Elements (Logo & Typography)
+   ========================================================================== */
 .logo {
   max-width: 200px;
   width: 100%;
+  height: auto;
+  /* Fixes potential aspect-ratio distortion in older browsers */
   margin: 30px auto 20px auto;
   border-radius: 50%;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
@@ -36,34 +45,58 @@ hr {
   padding: 0 15px;
 }
 
+/* ==========================================================================
+   Premium Image Gallery Grid & Cards
+   ========================================================================== */
 .home-pics-div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  /* Swapped to auto-fill to keep grid structured nicely even with few items */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  /* Increased gap slightly for clean breathing room */
   width: 100%;
   max-width: 1200px;
   margin: 40px auto;
   padding: 0 20px;
   box-sizing: border-box;
   justify-content: center;
-  justify-items: center;
 }
 
 .img-pics {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    box-shadow 0.3s ease-in-out;
+  border-radius: 16px;
+  /* Softer, more modern rounded corners */
+  background-color: #ffffff;
+  border: 4px solid #ffffff;
+  /* White frame unifies photos and separates colors from background */
+
+  /* Dual-layer soft shadow: makes photos pop without looking muddy */
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.03),
+    0 10px 25px rgba(163, 118, 141, 0.15);
+
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .img-pics:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 10px 20px rgba(232, 128, 199, 0.4);
+  transform: translateY(-8px) scale(1.03);
+  /* Lifted higher for an interactive boutique feel */
+
+  /* Warm, bakery-themed pink/rose shadow glow on hover */
+  box-shadow:
+    0 20px 35px rgba(232, 128, 199, 0.25),
+    0 4px 12px rgba(232, 128, 199, 0.1);
+  cursor: pointer;
 }
 
+/* ==========================================================================
+   Loading State
+   ========================================================================== */
 .loading-placeholder {
   text-align: center;
   font-size: 1.2rem;
@@ -71,13 +104,31 @@ hr {
   margin: 100px auto;
 }
 
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+/* Tablet View (e.g., iPads and Medium Screens) */
+@media screen and (max-width: 768px) {
+  .home-pics-div {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .img-pics {
+    border-width: 3px;
+    /* Slightly thinner frame on tablets */
+    border-radius: 12px;
+  }
+}
+
+/* Mobile View (e.g., Smartphones) */
 @media screen and (max-width: 480px) {
   .home-container {
     padding: 0 10px;
   }
 
   .home-pics-div {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     gap: 12px;
     padding: 0 5px;
     margin: 25px auto;
@@ -90,5 +141,11 @@ hr {
 
   .greetings-span {
     font-size: 0.95rem;
+  }
+
+  .img-pics {
+    border-width: 2px;
+    /* Thinner frame to preserve screen space on small phones */
+    border-radius: 10px;
   }
 }
