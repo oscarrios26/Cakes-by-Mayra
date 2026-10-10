@@ -53,7 +53,7 @@ hr {
   /* Swapped to auto-fill to keep grid structured nicely even with few items */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 25px;
-  /* Increased gap slightly for clean breathing room */
+  /* Clean breathing room between items */
   width: 100%;
   max-width: 1200px;
   margin: 40px auto;
@@ -69,13 +69,11 @@ hr {
   border-radius: 16px;
   /* Softer, more modern rounded corners */
   background-color: #ffffff;
-  border: 4px solid #ffffff;
-  /* White frame unifies photos and separates colors from background */
 
-  /* Dual-layer soft shadow: makes photos pop without looking muddy */
+  /* Dual-layer soft shadow: isolates photos beautifully without needing a white frame */
   box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.03),
-    0 10px 25px rgba(163, 118, 141, 0.15);
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 10px 25px rgba(163, 118, 141, 0.12);
 
   will-change: transform, box-shadow;
   transition:
@@ -115,8 +113,6 @@ hr {
   }
 
   .img-pics {
-    border-width: 3px;
-    /* Slightly thinner frame on tablets */
     border-radius: 12px;
   }
 }
@@ -144,8 +140,6 @@ hr {
   }
 
   .img-pics {
-    border-width: 2px;
-    /* Thinner frame to preserve screen space on small phones */
     border-radius: 10px;
   }
 }

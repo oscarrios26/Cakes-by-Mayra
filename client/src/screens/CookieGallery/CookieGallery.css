@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Gallery Container & Page Header
+   ========================================================================== */
+.img-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: rgba(248, 199, 222, 0.8);
+    /* Beautiful matching background */
+    padding: 40px 25px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.gallery-span {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #4a4a4a;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+    position: relative;
+    text-transform: uppercase;
+}
+
+/* Subtle elegant accent underline below the title */
+.gallery-span::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: rgba(232, 128, 199, 0.6);
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Premium Image Grid Layout
+   ========================================================================== */
+.img-flex-container {
+    display: grid;
+    /* Auto-fill distributes grid columns symmetrically across the page width */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    /* Clean breathing room between cookie cards */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Cookie Image Cards & Animations
+   ========================================================================== */
+.img-pics {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* Keeps every image perfectly square */
+    object-fit: cover;
+    border-radius: 16px;
+    /* Softer, premium modern corners */
+    background-color: #ffffff;
+
+    /* Dual-layer soft shadow isolates images naturally without harsh borders */
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.04),
+        0 10px 25px rgba(163, 118, 141, 0.12);
+
+    will-change: transform, box-shadow;
+    transition:
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.img-pics:hover {
+    transform: translateY(-8px) scale(1.03);
+    /* Graceful lift interaction on focus */
+
+    /* Soft bakery pink shadow glow on hover */
+    box-shadow:
+        0 20px 35px rgba(232, 128, 199, 0.25),
+        0 4px 12px rgba(232, 128, 199, 0.1);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Loading Placeholder State
+   ========================================================================== */
+.loading-placeholder {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+    margin: 100px auto;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+/* Tablet Screen Adjustments */
+@media screen and (max-width: 768px) {
+    .img-container {
+        padding-top: 30px;
+    }
+
+    .gallery-span {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .img-flex-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .img-pics {
+        border-radius: 12px;
+    }
+}
+
+/* Mobile Screen Adjustments */
+@media screen and (max-width: 480px) {
+    .img-container {
+        padding: 20px 10px;
+    }
+
+    .gallery-span {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .img-flex-container {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 12px;
+        padding: 0 5px;
+    }
+
+    .img-pics {
+        border-radius: 10px;
+    }
+}
