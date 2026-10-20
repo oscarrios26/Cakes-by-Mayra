@@ -5,9 +5,9 @@ import Layout from '../../components/Layout/Layout'
 import { errorLog } from '../../services/apiConfig';
 
 const s3 = new AWS.S3({
-  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-  region: process.env.REACT_APP_REGION || ''
+  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
+  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
+  region: import.meta.env.VITE_AWS_REGION || ''
 });
 
 interface CakePictures {
@@ -21,8 +21,8 @@ export default function CakeGallery() {
     async function listObject() {
       try {
         const listParams = {
-          Bucket: process.env.REACT_APP_BUCKET_NAME || '',
-          Prefix: process.env.REACT_APP_CAKES_PREFIX || '',
+          Bucket: import.meta.env.VITE_BUCKET_NAME || '',
+          Prefix: import.meta.env.VITE_CAKES_PREFIX || '',
         }
         const listedObjects = await s3.listObjectsV2(listParams).promise()
         if (listedObjects && listedObjects.Contents) {
@@ -45,7 +45,7 @@ export default function CakeGallery() {
         <span className='gallery-span'>Cake Gallery</span>
         <div className='img-flex-container'>
           {cakePics.map((pic) => (
-            <img src={`${process.env.REACT_APP_WS_PREFIX}/${pic.Key}`} alt='cakes' className='img-pics' key={pic.Key} />
+            <img src={`${import.meta.env.VITE_WS_PREFIX}/${pic.Key}`} alt='cakes' className='img-pics' key={pic.Key} />
           ))}
         </div>
       </div>

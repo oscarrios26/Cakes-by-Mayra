@@ -9,9 +9,9 @@ import randomstring from "randomstring";
 import AWS from 'aws-sdk'
 
 const s3 = new AWS.S3({
-  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-  region: process.env.REACT_APP_REGION || ''
+  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
+  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
+  region: import.meta.env.VITE_AWS_REGION || ''
 });
 
 interface Inquiry {
@@ -68,14 +68,10 @@ export default function CakeForm() {
     try {
       setLoading(true);
       const uploadPromises = files.map(async (file) => {
-        const today = new Date();
-        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        const dateTime = date + "-" + time;
         const randomStr = randomstring.generate(20);
-        const fileKey = `${inquiry.email}/${randomStr}/${dateTime}`;
+        const fileKey = `${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
         const params = {
-          Bucket: process.env.REACT_APP_CAKES_FORM || '',
+          Bucket: import.meta.env.VITE_CAKES_FORM || '',
           Key: fileKey,
           Body: file
         };
@@ -179,14 +175,11 @@ export default function CakeForm() {
             </div>
           ) : (
             <div className="submit-section">
-              {/* 1. BUTTON IS NOW DIRECTLY STYLED AND PERFECTLY CENTERED */}
               {!isSubmitted && (
                 <button type="submit" className="submit-btn">
                   Submit
                 </button>
               )}
-
-              {/* 2. MODERNIZED VISUAL CHECKMARK CORRECTIONS */}
               {isSubmitted && (
                 <div className="form-message success flex-msg">
                   <i className="fa fa-check-circle fa-check-accent"></i>
@@ -196,8 +189,6 @@ export default function CakeForm() {
                   </div>
                 </div>
               )}
-
-              {/* 3. ERROR FALLBACK HANDLING */}
               {isError && (
                 <div className="form-message error">
                   <p>{formMsg}</p>

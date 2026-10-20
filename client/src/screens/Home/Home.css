@@ -1,6 +1,3 @@
-/* ==========================================================================
-   Home Container & Base Layout
-   ========================================================================== */
 .home-container {
   display: flex;
   flex-direction: column;
@@ -19,17 +16,12 @@ hr {
   height: 1px;
   border: none;
   border-top: 1px solid rgba(0, 0, 0, 0.15);
-  /* Softened from solid black for a cleaner feel */
 }
 
-/* ==========================================================================
-   Header Elements (Logo & Typography)
-   ========================================================================== */
 .logo {
   max-width: 200px;
   width: 100%;
   height: auto;
-  /* Fixes potential aspect-ratio distortion in older browsers */
   margin: 30px auto 20px auto;
   border-radius: 50%;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
@@ -45,15 +37,10 @@ hr {
   padding: 0 15px;
 }
 
-/* ==========================================================================
-   Premium Image Gallery Grid & Cards
-   ========================================================================== */
 .home-pics-div {
   display: grid;
-  /* Swapped to auto-fill to keep grid structured nicely even with few items */
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
-  /* Clean breathing room between items */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
   width: 100%;
   max-width: 1200px;
   margin: 40px auto;
@@ -67,79 +54,82 @@ hr {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 16px;
-  /* Softer, more modern rounded corners */
   background-color: #ffffff;
-
-  /* Dual-layer soft shadow: isolates photos beautifully without needing a white frame */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
   box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.04),
-    0 10px 25px rgba(163, 118, 141, 0.12);
+    0 4px 10px rgba(0, 0, 0, 0.03),
+    0 16px 32px rgba(40, 40, 50, 0.06);
 
   will-change: transform, box-shadow;
   transition:
-    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .img-pics:hover {
-  transform: translateY(-8px) scale(1.03);
-  /* Lifted higher for an interactive boutique feel */
-
-  /* Warm, bakery-themed pink/rose shadow glow on hover */
+  transform: translateY(-6px) scale(1.02);
   box-shadow:
-    0 20px 35px rgba(232, 128, 199, 0.25),
-    0 4px 12px rgba(232, 128, 199, 0.1);
+    0 24px 48px rgba(0, 0, 0, 0.1),
+    0 6px 16px rgba(0, 0, 0, 0.03);
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Loading State
-   ========================================================================== */
-.loading-placeholder {
-  text-align: center;
-  font-size: 1.2rem;
-  color: #555;
-  margin: 100px auto;
-}
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-/* Tablet View (e.g., iPads and Medium Screens) */
 @media screen and (max-width: 768px) {
   .home-pics-div {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 15px;
   }
 
   .img-pics {
-    border-radius: 12px;
+    border-radius: 14px;
   }
 }
 
-/* Mobile View (e.g., Smartphones) */
 @media screen and (max-width: 480px) {
   .home-container {
-    padding: 0 10px;
+    padding: 0 16px;
   }
 
   .home-pics-div {
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 12px;
-    padding: 0 5px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 0;
     margin: 25px auto;
   }
 
   .logo {
     max-width: 140px;
-    margin-top: 20px;
+    margin: 24px auto 16px auto;
   }
 
   .greetings-span {
     font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
   }
 
   .img-pics {
-    border-radius: 10px;
+    border-radius: 12px;
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.02),
+      0 8px 16px rgba(40, 40, 50, 0.05);
+  }
+
+  .img-pics:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (hover: hover) {
+  .img-pics:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.1),
+      0 6px 16px rgba(0, 0, 0, 0.03);
+    cursor: pointer;
   }
 }

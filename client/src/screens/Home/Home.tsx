@@ -5,9 +5,9 @@ import { errorLog } from '../../services/apiConfig'
 import AWS from 'aws-sdk'
 
 const s3 = new AWS.S3({
-  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-  region: process.env.REACT_APP_REGION || ''
+  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
+  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
+  region: import.meta.env.VITE_AWS_REGION || ''
 });
 
 interface Picture {
@@ -21,8 +21,8 @@ export default function Home() {
     async function listObject() {
       try {
         const listParams = {
-          Bucket: process.env.REACT_APP_BUCKET_NAME || '',
-          Prefix: process.env.REACT_APP_PREFIX || '',
+          Bucket: import.meta.env.VITE_BUCKET_NAME || '',
+          Prefix: import.meta.env.VITE_PREFIX || '',
         }
         const listedObjects = await s3.listObjectsV2(listParams).promise()
         if (listedObjects && listedObjects.Contents) {
@@ -41,14 +41,14 @@ export default function Home() {
   return (
     <Layout>
       <div className="home-container">
-        <img src={`${process.env.REACT_APP_LOGO}`} className="logo" alt="logo" />
+        <img src={`${import.meta.env.VITE_LOGO}`} className="logo" alt="logo" />
         <span className="greetings-span">
           Thanks for visiting Cakes by Mayra, home bakery located in Arlington, TX where you can order custom cookies and cakes.
         </span>
         <hr />
         <div className='home-pics-div'>
           {pictures.map((pic) => (
-            <img src={`${process.env.REACT_APP_WS_PREFIX}/${pic.Key}`} alt='cookies' className='img-pics' key={pic.Key} />
+            <img src={`${import.meta.env.VITE_WS_PREFIX}/${pic.Key}`} alt='cookies' className='img-pics' key={pic.Key} />
           ))}
         </div>
       </div>
