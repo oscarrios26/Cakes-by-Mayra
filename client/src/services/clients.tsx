@@ -12,6 +12,10 @@ interface CakeClient {
   s3: string[]
 }
 
+interface ErrorLog {
+  error_message: string,
+}
+
 export const createCakeClient = async (post: CakeClient) => {
   try {
     const response = await api.post(`/cake-clients`, post);
@@ -113,5 +117,14 @@ export const deleteCookieClient = async (id: string) => {
     return response.data;
   } catch (error) {
     throw error
+  }
+};
+
+export const errorLog = async (message: ErrorLog) => {
+  try {
+    const response = await api.post('/error-logs/', message);
+    return response.data;
+  } catch (error) {
+    throw error;
   }
 };

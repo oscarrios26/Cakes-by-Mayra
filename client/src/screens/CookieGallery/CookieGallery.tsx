@@ -1,14 +1,8 @@
-import './CookieGallery.css'
+import './CookieGallery.scss'
 import Layout from '../../components/Layout/Layout'
 import { useEffect, useState } from 'react';
-import { errorLog } from '../../services/apiConfig'
-import AWS from 'aws-sdk'
-
-const s3 = new AWS.S3({
-  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
-  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
-  region: import.meta.env.VITE_AWS_REGION || ''
-});
+import { errorLog } from '../../services/clients'
+import { s3, getdParams } from "../../services/apiConfig"
 
 interface CookiePictures {
   Key: string;
@@ -21,10 +15,7 @@ export default function CookieGallery() {
 
     async function listObject() {
       try {
-        const listParams = {
-          Bucket: import.meta.env.VITE_BUCKET_NAME || '',
-          Prefix: import.meta.env.VITE_COOKIES_PREFIX || '',
-        }
+        const listParams = getdParams('cookies')
         const listedObjects = await s3.listObjectsV2(listParams).promise()
         if (listedObjects && listedObjects.Contents) {
           const formattedCookiePics: CookiePictures[] = listedObjects.Contents

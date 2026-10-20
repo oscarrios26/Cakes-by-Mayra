@@ -1,11 +1,15 @@
+$color_1: #4a4a4a;
+$background-color_1: rgba(248, 199, 222, 0.8);
+$background-color_2: rgba(232, 128, 199, 0.6);
+$background-color_3: #ffffff;
+
 .img-container {
     display: flex;
     flex-direction: column;
     max-width: 1300px;
     width: 100%;
     margin: 0 auto;
-    background-color: rgba(248, 199, 222, 0.8);
-    /* Beautiful matching background */
+    background-color: $background-color_1;
     padding: 40px 25px;
     box-sizing: border-box;
     min-height: 100vh;
@@ -14,22 +18,22 @@
 .gallery-span {
     font-size: 2.2rem;
     font-weight: 700;
-    color: #4a4a4a;
+    color: $color_1;
     text-align: center;
     margin-bottom: 40px;
     letter-spacing: -0.5px;
     position: relative;
     text-transform: uppercase;
-}
 
-.gallery-span::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 3px;
-    background-color: rgba(232, 128, 199, 0.6);
-    margin: 10px auto 0 auto;
-    border-radius: 2px;
+    &::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: $background-color_2;
+        margin: 10px auto 0 auto;
+        border-radius: 2px;
+    }
 }
 
 .img-flex-container {
@@ -49,23 +53,16 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 16px;
-    background-color: #ffffff;
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.04),
-        0 10px 25px rgba(163, 118, 141, 0.12);
-
+    background-color: $background-color_3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 10px 25px rgba(163, 118, 141, 0.12);
     will-change: transform, box-shadow;
-    transition:
-        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
-.img-pics:hover {
-    transform: translateY(-8px) scale(1.03);
-    box-shadow:
-        0 20px 35px rgba(232, 128, 199, 0.25),
-        0 4px 12px rgba(232, 128, 199, 0.1);
-    cursor: pointer;
+    &:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 20px 35px rgba(232, 128, 199, 0.25), 0 4px 12px rgba(232, 128, 199, 0.1);
+        cursor: pointer;
+    }
 }
 
 @media screen and (max-width: 768px) {

@@ -1,7 +1,7 @@
-import "./Home.css"
+import "./Home.scss"
 import Layout from "../../components/Layout/Layout"
 import { useEffect, useState } from 'react';
-import { errorLog } from '../../services/apiConfig'
+import { errorLog } from '../../services/clients'
 import AWS from 'aws-sdk'
 
 const s3 = new AWS.S3({

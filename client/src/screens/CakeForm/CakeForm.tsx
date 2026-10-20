@@ -1,18 +1,12 @@
-import "./CakeForm.css"
+import "./CakeForm.scss"
 import { useState } from "react"
 import { createCakeClient } from "../../services/clients";
-import { errorLog } from "../../services/apiConfig";
+import { errorLog } from "../../services/clients";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
+import { s3, uploadParams } from "../../services/apiConfig"
 import Layout from "../../components/Layout/Layout"
 import randomstring from "randomstring";
-import AWS from 'aws-sdk'
-
-const s3 = new AWS.S3({
-  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
-  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
-  region: import.meta.env.VITE_AWS_REGION || ''
-});
 
 interface Inquiry {
   name: string;
@@ -70,11 +64,7 @@ export default function CakeForm() {
       const uploadPromises = files.map(async (file) => {
         const randomStr = randomstring.generate(20);
         const fileKey = `${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
-        const params = {
-          Bucket: import.meta.env.VITE_CAKES_FORM || '',
-          Key: fileKey,
-          Body: file
-        };
+        const params = uploadParams(fileKey, file, 'cakes')
         await s3.upload(params).promise();
         return fileKey;
       });
