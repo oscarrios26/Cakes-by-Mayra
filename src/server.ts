@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors({
-	origin: ['https://mayras-admin.netlify.app', 'http://localhost:3001', "http://localhost:5173", 'https://netlify.app'],
+	origin: ['https://mayras-admin.netlify.app', 'https://www.cakesbymayraa.com'],
 	methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
 	allowedHeaders: ['Content-Type', 'Authorization']
 }));
