@@ -61,19 +61,20 @@ export default function CookieForm() {
     setIsError(false);
     try {
       setLoading(true);
-      const uploadPromises = files.map(async (file) => {
-        const randomStr = randomstring.generate(20);
-        const fileKey = `${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
-        const params = uploadParams(fileKey, file, 'cookies')
-        await s3.upload(params).promise();
-        return fileKey;
-      });
-      const fileName = await Promise.all(uploadPromises);
-      const userData: Inquiry = { ...inquiry, s3: fileName };
-      await createCookieClient(userData)
-      setInquiry(initialInquiry)
-      setFormMsg('*Inquiry Submitted. Please allow 24-48 hours for response.*')
-      setIsSubmitted(true)
+      if (files.length > 0) {
+        const uploadPromises = files.map(async (file) => {
+          const randomStr = randomstring.generate(20);
+          const fileKey = `${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
+          const params = uploadParams(fileKey, file, 'cookies')
+          await s3.upload(params).promise();
+          return fileKey;
+        });
+        const fileName = await Promise.all(uploadPromises);
+        const userData: Inquiry = { ...inquiry, s3: fileName };
+        await createCookieClient(userData)
+      } else {
+        await createCookieClient({ ...inquiry })
+      }
     } catch (error: unknown) {
       setInquiry(initialInquiry)
       setFormMsg('*Servers temporary down. Please try again later.*')
@@ -82,6 +83,9 @@ export default function CookieForm() {
     } finally {
       setLoading(false);
       setFiles([])
+      setInquiry(initialInquiry)
+      setFormMsg('*Inquiry Submitted. Please allow 24-48 hours for response.*')
+      setIsSubmitted(true)
     }
   }
 

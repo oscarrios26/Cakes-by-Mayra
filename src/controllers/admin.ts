@@ -1,38 +1,55 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import Admin from "../models/admin.js";
 import ErrorLogs from "../models/ErrorLogs.js";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import type { Request, Response } from "express";
 
 
-export const signIn = async (req: Request, res: Response) => {
+export const signIn = async (req: Request, res: Response): Promise<void> => {
   try {
     const { username, password } = req.body;
-    const user = await Admin.findOne({ username: username }).select(
-      "username password"
-    );
-    if (!user) {
+
+    if (!username || !password) {
+      res.status(400).send("Username and password are required");
+      return;
+    }
+
+    const user = await Admin.findOne({ username }).select("username password");
+    if (!user || !user.password) {
       res.status(401).send("Invalid Credentials");
       return;
     }
-    if (await bcrypt.compare(password, user.password)) {
-      const today = new Date();
-      const exp = new Date(today);
-      exp.setDate(today.getDate() + 30);
-      const payload = {
-        id: user._id,
-        username: user.username,
-        exp: Math.floor(exp.getTime() / 1000),
-      };
-      const token = jwt.sign(payload, process.env.TOKEN_KEY!);
-      res.status(201).json({ token });
-    } else {
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
       res.status(401).send("Invalid Credentials");
+      return;
     }
+
+    const tokenKey = process.env.TOKEN_KEY;
+    if (!tokenKey) {
+      throw new Error("TOKEN_KEY is missing from environment variables configuration.");
+    }
+
+    const payload = {
+      id: user._id.toString(),
+      username: user.username,
+    };
+
+    const token = jwt.sign(payload, tokenKey, {
+      expiresIn: '30d',
+    });
+
+    res.status(200).json({ token });
+
   } catch (error: unknown) {
-    res.status(500).json({ error: (error as Error).message });
+    console.error("SignIn System Error:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
 };
+
 
 export const createErrorLog = async (req: Request, res: Response) => {
   try {
