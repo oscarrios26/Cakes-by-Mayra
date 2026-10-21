@@ -9,7 +9,7 @@ interface CakeClient {
   cake_finish: string,
   delivery_method: string,
   address: string,
-  s3: string[]
+  s3?: string[]
 }
 
 interface ErrorLog {
