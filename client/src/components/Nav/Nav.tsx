@@ -1,4 +1,4 @@
-import "./Nav.css";
+import "./Nav.scss";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 

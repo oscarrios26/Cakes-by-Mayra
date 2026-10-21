@@ -1,0 +1,107 @@
+$color_1: #4a4a4a;
+$background-color_1: rgba(248, 199, 222, 0.8);
+$background-color_2: rgba(232, 128, 199, 0.6);
+$background-color_3: #ffffff;
+
+.img-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: $background-color_1;
+    padding: 40px 25px;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.gallery-span {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: $color_1;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+    position: relative;
+    text-transform: uppercase;
+
+    &::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: $background-color_2;
+        margin: 10px auto 0 auto;
+        border-radius: 2px;
+    }
+}
+
+.img-flex-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+.img-pics {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    background-color: $background-color_3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 10px 25px rgba(163, 118, 141, 0.12);
+    will-change: transform, box-shadow;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 20px 35px rgba(232, 128, 199, 0.25), 0 4px 12px rgba(232, 128, 199, 0.1);
+        cursor: pointer;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .img-container {
+        padding-top: 30px;
+    }
+
+    .gallery-span {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .img-flex-container {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .img-pics {
+        border-radius: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .img-container {
+        padding: 20px 10px;
+    }
+
+    .gallery-span {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .img-flex-container {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 12px;
+        padding: 0 5px;
+    }
+
+    .img-pics {
+        border-radius: 10px;
+    }
+}

@@ -1,23 +1,34 @@
 import axios from "axios";
+import AWS from "aws-sdk";
 
 const api = axios.create({
   baseURL:
-    process.env.NODE_ENV === "production"
-      ? `${process.env.REACT_APP_API}`
+    import.meta.env.NODE_ENV === "production"
+      ? `${import.meta.env.REACT_APP_API}`
       : "http://localhost:3000/api",
 });
 
-interface ErrorLog {
-  error_message: string,
-}
+const s3 = new AWS.S3({
+  accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
+  secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
+  region: import.meta.env.VITE_AWS_REGION || ''
+});
 
-const errorLog = async (message: ErrorLog) => {
-  try {
-    const response = await api.post('/error-logs/', message);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+const uploadParams = (fileKey: string, file: File, bucket: string) => {
+  return {
+    Bucket: bucket === 'cakes' ? import.meta.env.VITE_CAKES_FORM || '' : import.meta.env.VITE_COOKIE_FORM,
+    Key: fileKey,
+    Body: file
+  };
 };
 
-export { api, errorLog };
+const getdParams = (prefix: string) => {
+  return {
+    Bucket: import.meta.env.VITE_BUCKET_NAME || '',
+    Prefix: prefix === 'cakes' ? import.meta.env.VITE_CAKES_PREFIX || '' : import.meta.env.VITE_COOKIES_PREFIX || '',
+  };
+};
+
+
+
+export { api, s3, uploadParams, getdParams };

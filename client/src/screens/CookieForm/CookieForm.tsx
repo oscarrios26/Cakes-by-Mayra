@@ -1,18 +1,12 @@
-import "./CookieForm.css"
+import "./CookieForm.scss"
 import { useState } from "react"
 import { createCookieClient } from "../../services/clients";
-import { errorLog } from "../../services/apiConfig";
+import { errorLog } from "../../services/clients";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import Layout from "../../components/Layout/Layout"
 import randomstring from "randomstring";
-import AWS from 'aws-sdk'
-
-const s3 = new AWS.S3({
-  accessKeyId: process.env.REACT_APP_ACCESS_KEY_ID || '',
-  secretAccessKey: process.env.REACT_APP_SECRET_ACCESS_KEY || '',
-  region: process.env.REACT_APP_REGION || ''
-});
+import { s3, uploadParams } from "../../services/apiConfig"
 
 interface Inquiry {
   name: string;
@@ -68,17 +62,9 @@ export default function CookieForm() {
     try {
       setLoading(true);
       const uploadPromises = files.map(async (file) => {
-        const today = new Date();
-        const date = today.getFullYear() + "-" + (today.getMonth() + 1) + "-" + today.getDate();
-        const time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
-        const dateTime = date + "-" + time;
         const randomStr = randomstring.generate(20);
-        const fileKey = `${inquiry.email}/${randomStr}/${dateTime}`;
-        const params = {
-          Bucket: process.env.REACT_APP_COOKIE_FORM || '',
-          Key: fileKey,
-          Body: file
-        };
+        const fileKey = `${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
+        const params = uploadParams(fileKey, file, 'cookies')
         await s3.upload(params).promise();
         return fileKey;
       });
@@ -180,14 +166,11 @@ export default function CookieForm() {
             </div>
           ) : (
             <div className="submit-section">
-              {/* 1. BUTTON IS NOW DIRECTLY STYLED AND PERFECTLY CENTERED */}
               {!isSubmitted && (
                 <button type="submit" className="submit-btn">
                   Submit
                 </button>
               )}
-
-              {/* 2. MODERNIZED VISUAL CHECKMARK CORRECTIONS */}
               {isSubmitted && (
                 <div className="form-message success flex-msg">
                   <i className="fa fa-check-circle fa-check-accent"></i>
@@ -197,8 +180,6 @@ export default function CookieForm() {
                   </div>
                 </div>
               )}
-
-              {/* 3. ERROR FALLBACK HANDLING */}
               {isError && (
                 <div className="form-message error">
                   <p>{formMsg}</p>

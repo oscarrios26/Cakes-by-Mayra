@@ -1,0 +1,129 @@
+$color_1: #535353;
+$background-color_1: rgba(248, 199, 222, 0.8);
+$background-color_2: #ffffff;
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: $background-color_1;
+  padding: 0 25px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+hr {
+  width: 95%;
+  margin: 0 auto;
+  height: 1px;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  max-width: 200px;
+  width: 100%;
+  height: auto;
+  margin: 30px auto 20px auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.greetings-span {
+  color: $color_1;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  padding: 0 15px;
+}
+
+.home-pics-div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.img-pics {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  background-color: $background-color_2;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03), 0 16px 32px rgba(40, 40, 50, 0.06);
+  will-change: transform, box-shadow;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .home-pics-div {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 15px;
+  }
+
+  .img-pics {
+    border-radius: 14px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .home-container {
+    padding: 0 16px;
+  }
+
+  .home-pics-div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 0;
+    margin: 25px auto;
+  }
+
+  .logo {
+    max-width: 140px;
+    margin: 24px auto 16px auto;
+  }
+
+  .greetings-span {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .img-pics {
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 8px 16px rgba(40, 40, 50, 0.05);
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .img-pics {
+    &:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+    }
+  }
+}
