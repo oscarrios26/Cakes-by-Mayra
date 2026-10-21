@@ -4,7 +4,7 @@ import AWS from "aws-sdk";
 const api = axios.create({
   baseURL:
     import.meta.env.NODE_ENV === "production"
-      ? `${import.meta.env.REACT_APP_API}`
+      ? `${import.meta.env.VITE_APP_API}`
       : "http://localhost:3000/api",
 });
 
