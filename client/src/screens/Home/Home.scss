@@ -64,12 +64,6 @@ hr {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03), 0 16px 32px rgba(40, 40, 50, 0.06);
   will-change: transform, box-shadow;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-
-  &:hover {
-    transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.1), 0 6px 16px rgba(0, 0, 0, 0.03);
-    cursor: pointer;
-  }
 }
 
 @media screen and (max-width: 768px) {
@@ -110,11 +104,6 @@ hr {
   .img-pics {
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 8px 16px rgba(40, 40, 50, 0.05);
-
-    &:hover {
-      transform: none;
-      box-shadow: none;
-    }
   }
 }
 
