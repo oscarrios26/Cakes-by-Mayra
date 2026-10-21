@@ -103,5 +103,11 @@ $background-color_3: #ffffff;
 
     .img-pics {
         border-radius: 10px;
+
+        &:hover {
+            transform: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 10px 25px rgba(163, 118, 141, 0.12);
+            cursor: default;
+        }
     }
 }
