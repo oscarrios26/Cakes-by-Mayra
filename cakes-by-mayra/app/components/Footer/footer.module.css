@@ -1,0 +1,30 @@
+:root {
+    --background-color-1: rgba(248, 184, 214, 0.754);
+}
+
+.footerDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    height: 70px;
+    background-color: var(--background-color-1);
+    width: 100%;
+}
+
+.footerDiv a {
+    display: flex;
+    align-items: center;
+}
+
+.igLogo {
+    width: 45px;
+    height: auto;
+    object-fit: contain;
+}
+
+.tiktokLogo {
+    width: 45px;
+    height: auto;
+    object-fit: contain;
+}
