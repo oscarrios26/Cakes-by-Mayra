@@ -4,16 +4,21 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: false,
   images: {
-    unoptimized: true, 
+    unoptimized: true,
     remotePatterns: [
-     {
+      {
         protocol: 'https',
-        hostname: '**.amazonaws.com', 
+        hostname: '**.amazonaws.com',
         pathname: '/**',
       },
     ],
   },
-  
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
+
 };
 
 export default nextConfig;

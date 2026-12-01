@@ -1,10 +1,10 @@
-// app/cake-inquiry/page.tsx
 "use client";
 
 import styles from "./cake-form.module.css";
 import { useState } from "react";
-// import { GoFileSubmodule } from "react-icons/go";
-// import { TailSpin } from "react-loader-spinner";
+import { GoFileSubmodule } from "react-icons/go";
+import { TailSpin } from "react-loader-spinner";
+import { uploadToS3 } from "../actions"
 
 interface Inquiry {
   name: string;
@@ -15,6 +15,7 @@ interface Inquiry {
   cake_finish: string;
   delivery_method: string;
   address: string;
+  s3: string[]
 }
 
 const initialInquiry: Inquiry = {
@@ -26,6 +27,7 @@ const initialInquiry: Inquiry = {
   cake_finish: "",
   delivery_method: "",
   address: "",
+  s3: []
 };
 
 export default function CakeForm() {
@@ -52,14 +54,26 @@ export default function CakeForm() {
     setLoading(true);
 
     try {
-      const data = new FormData();
-      // Package payload structures
-      Object.entries(inquiry).forEach(([key, val]) => data.append(key, val));
-      files.forEach((file) => data.append("files", file));
+      let fileNames: string[] = [];
 
-      const response = await fetch("/api/inquiry", {
+      if (files.length > 0) {
+        const uploadPromises = files.map(async (file) => {
+          const randomStr = crypto.randomUUID().replace(/-/g, "").slice(0, 20);
+          const fileKey = `cakes/${inquiry.email}/${randomStr}/${new Date().toISOString()}`;
+
+          const fileData = new FormData();
+          fileData.append("file", file);
+          fileData.append("fileKey", fileKey);
+
+          return await uploadToS3(fileData);
+        });
+
+        fileNames = await Promise.all(uploadPromises);
+      }
+
+      const response = await fetch("/api/cake-clients", {
         method: "POST",
-        body: data, // Sent securely as multipart data stream
+        body: JSON.stringify({ ...inquiry, s3: fileNames }),
       });
 
       if (!response.ok) throw new Error("Network submission response failed");
@@ -75,6 +89,7 @@ export default function CakeForm() {
       setLoading(false);
     }
   };
+
 
   return (
     <div className={styles["form-container"]}>
@@ -153,7 +168,7 @@ export default function CakeForm() {
             <p className={styles["file-text"]}>Design* (please include pictures for reference)</p>
             <div className={styles["file-flexdiv"]}>
               <label htmlFor="file" className={styles["file-upload-trigger"]}>
-                {/* <GoFileSubmodule className={styles["file-label"]} /> */}
+                <GoFileSubmodule className={styles["file-label"]} />
               </label>
               <div className={styles["file-list"]}>
                 {files.map((file, idx) => (
@@ -175,7 +190,7 @@ export default function CakeForm() {
 
           {loading ? (
             <div className={styles["spinner-div"]}>
-              {/* <TailSpin color="rgb(244, 169, 203)" radius="8px" width="70px" /> */}
+              <TailSpin color="rgb(244, 169, 203)" radius="8px" width="70px" />
             </div>
           ) : (
             <div className={styles["submit-section"]}>

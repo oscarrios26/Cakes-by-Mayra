@@ -1,17 +1,11 @@
-import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
+"use server"
+import { ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
 import { cacheLife, cacheTag } from "next/cache";
+import { s3Client } from "../lib/s3"
 
 if (!process.env.AWS_REGION || !process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
   throw new Error("Missing required AWS environment variables in .env file!");
 }
-
-const s3Client = new S3Client({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-  },
-});
 
 interface Picture {
   Key: string;
@@ -38,7 +32,6 @@ export async function fetchHomePictures(): Promise<Picture[]> {
       .filter((item) => item.Key !== prefix)
       .map((item) => ({ Key: item.Key! }));
   } catch (error) {
-    console.error("Secure Server S3 Fetch Failed:", error);
     return [];
   }
 }
@@ -47,10 +40,9 @@ export async function fetchHomePictures(): Promise<Picture[]> {
 export async function fetchCakePictures(): Promise<Picture[]> {
   "use cache";
   cacheLife("max");
-  cacheTag("cake-gallery"); // Scoped to invalidate just the cakes if needed
+  cacheTag("cake-gallery");
 
   try {
-    // Explicit prefix fallback for cakes sub-directory pathing
     const prefix = process.env.NEXT_PUBLIC_CAKES_PREFIX || "cakes/";
 
     const command = new ListObjectsV2Command({
@@ -65,14 +57,11 @@ export async function fetchCakePictures(): Promise<Picture[]> {
       .filter((item) => item.Key !== prefix)
       .map((item) => ({ Key: item.Key! }));
   } catch (error) {
-    console.error("Secure Server S3 Fetch Failed (Cakes):", error);
     return [];
   }
 }
 
-// Add this inside your app/actions.ts
 
-// New Cookie Gallery specific pictures action
 export async function fetchCookiePictures(): Promise<Picture[]> {
   "use cache";
   cacheLife("max");
@@ -93,7 +82,24 @@ export async function fetchCookiePictures(): Promise<Picture[]> {
       .filter((item) => item.Key !== prefix)
       .map((item) => ({ Key: item.Key! }));
   } catch (error) {
-    console.error("Secure Server S3 Fetch Failed (Cookies):", error);
     return [];
   }
+}
+
+
+export async function uploadToS3(formData: FormData): Promise<string> {
+  const file = formData.get("file") as File;
+  const fileKey = String(formData.get("fileKey") || "");
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  await s3Client.send(
+    new PutObjectCommand({
+      Bucket: process.env.NEXT_PUBLIC_CAKES_FORM!,
+      Key: fileKey,
+      Body: buffer,
+      ContentType: file.type,
+    })
+  );
+
+  return fileKey;
 }

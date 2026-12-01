@@ -19,13 +19,10 @@ export default async function Home() {
           />
         </div>
       )}
-
       <span className={styles["greetings-span"]}>
         Thanks for visiting Cakes by Mayra, home bakery located in Arlington, TX where you can order custom cookies and cakes.
       </span>
-
       <hr />
-
       <div className={styles["home-pics-div"]}>
         {pictures?.map((pic) => (
           <div key={pic.Key} className={styles["img-wrapper"]}>

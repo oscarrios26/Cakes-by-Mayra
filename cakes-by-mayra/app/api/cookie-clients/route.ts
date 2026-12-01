@@ -1,5 +1,3 @@
-
-
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/config/db";
 import Cookie from "@/lib/models/cookie";

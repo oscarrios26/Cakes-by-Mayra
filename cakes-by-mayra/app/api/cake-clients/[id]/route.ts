@@ -6,7 +6,6 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
-// GET /api/cake-clients/[id]
 export async function GET(req: NextRequest, { params }: RouteParams) {
   try {
     await dbConnect();
@@ -21,7 +20,6 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
   }
 }
 
-// PUT /api/cake-clients/[id]
 export async function PUT(req: NextRequest, { params }: RouteParams) {
   try {
     await dbConnect();
@@ -35,7 +33,6 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
   }
 }
 
-// DELETE /api/cake-clients/[id]
 export async function DELETE(req: NextRequest, { params }: RouteParams) {
   try {
     await dbConnect();

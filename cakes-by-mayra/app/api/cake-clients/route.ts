@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { dbConnect } from "@/lib/config/db"; 
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import crypto from "crypto";
+import { dbConnect } from "@/lib/config/db";
 import Cake from "@/lib/models/cake";
 
-// GET /api/cake-clients
+
 export async function GET() {
   try {
     await dbConnect();
@@ -12,8 +14,6 @@ export async function GET() {
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
-
-// POST /api/cake-clients
 export async function POST(req: NextRequest) {
   try {
     await dbConnect();
