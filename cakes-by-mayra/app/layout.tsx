@@ -24,7 +24,7 @@ export default function RootLayout({
     <html lang="en" className={cormorant.variable}>
       <body>
         <Nav />
-        {children}
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

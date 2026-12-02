@@ -3,6 +3,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface Admin extends Document {
   username: string;
   password: string;
+  token: string
 }
 
 const AdminSchema: Schema = new Schema(
@@ -15,8 +16,9 @@ const AdminSchema: Schema = new Schema(
     password: {
       type: String,
       required: true,
-      select: false, 
+      select: false,
     },
+    token: { type: String, default: "" },
   },
   { timestamps: true }
 );

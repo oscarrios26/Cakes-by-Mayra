@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./cookie-form.module.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import { uploadToS3 } from "@/app/actions";
@@ -53,8 +53,14 @@ export default function CookieForm() {
     setFiles((prev) => [...prev, ...Array.from(e.target.files!)]);
   };
 
+  const isSubmittingRef = useRef(false);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
     setIsSubmitted(false);
     setIsError(false);
     setLoading(true);
@@ -92,6 +98,7 @@ export default function CookieForm() {
       setIsError(true);
       setFormMsg("*Servers temporary down. Please try again later.*");
     } finally {
+      isSubmittingRef.current = false;
       setLoading(false);
     }
   };
@@ -202,7 +209,7 @@ export default function CookieForm() {
             <div className={styles["submit-section"]}>
               {!isSubmitted && (
                 <button type="submit" className={styles["submit-btn"]} disabled={loading}>
-                  Submit
+                  {loading ? "Submitting..." : "Submit Inquiry"}
                 </button>
               )}
             </div>

@@ -1,0 +1,234 @@
+.dashboardContainer {
+    width: 100%;
+    max-width: 1080px;
+    margin: 2.5rem auto 4rem;
+    padding: 0 1.25rem;
+}
+
+.statusText {
+    text-align: center;
+    margin-top: 4rem;
+    color: #4a2c3a;
+    font-size: 1.05rem;
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.heading {
+    font-family: var(--font-heading), Georgia, serif;
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #4a2c3a;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+}
+
+.subheading {
+    color: #6b5660;
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+.logoutBtn {
+    padding: 0.6rem 1.35rem;
+    border-radius: 999px;
+    border: 1.5px solid #4a2c3a;
+    background-color: transparent;
+    color: #4a2c3a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.logoutBtn:hover {
+    background-color: #4a2c3a;
+    color: #ffffff;
+}
+
+.tabsRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.tabBtn {
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid #f0cde0;
+    background-color: #fff6fa;
+    color: #4a2c3a;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabBtn:hover {
+    background-color: #fae1ec;
+}
+
+.activeTab {
+    background-color: #4a2c3a;
+    border-color: #4a2c3a;
+    color: #ffffff;
+}
+
+.activeTab:hover {
+    background-color: #633b4e;
+}
+
+.errorBanner {
+    background-color: #fff1f2;
+    border: 1px solid #fda4af;
+    color: #9f1239;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+}
+
+.emptyCard {
+    background-color: #ffffff;
+    border: 1px solid #f3dce6;
+    border-radius: 14px;
+    padding: 2.5rem;
+    text-align: center;
+    color: #6b5660;
+}
+
+.ordersGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.orderCard {
+    background-color: #ffffff;
+    border: 1px solid #f3dce6;
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    box-shadow: 0 8px 24px rgba(74, 44, 58, 0.05);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #f7e6ee;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+}
+
+.cakeBadge {
+    background-color: #fce7f3;
+    color: #9d174d;
+}
+
+.cookieBadge {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.clientName {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #4a2c3a;
+}
+
+.deleteBtn {
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid #fda4af;
+    background-color: #fff1f2;
+    color: #9f1239;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.deleteBtn:hover {
+    background-color: #ffe4e6;
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.65rem 1.25rem;
+    font-size: 0.94rem;
+    color: #4b3d43;
+}
+
+.detailsGrid a {
+    color: #9d174d;
+    text-decoration: underline;
+}
+
+.fullSpan {
+    grid-column: 1 / -1;
+}
+
+.imagesSection {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #efd2df;
+}
+
+.imagesLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b5660;
+    margin-bottom: 0.65rem;
+}
+
+.imagesRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.imageLink {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid #f0dbe4;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.imageLink:hover {
+    transform: scale(1.03);
+    border-color: rgb(244, 169, 203);
+}
+
+.refImg {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .orderCard {
+        padding: 1.25rem;
+    }
+}
