@@ -8,6 +8,7 @@ export const metadata = {
   description: 'Custom cookies and cakes in Arlington, TX',
 };
 
+
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["600", "700"],
@@ -24,7 +25,9 @@ export default function RootLayout({
     <html lang="en" className={cormorant.variable}>
       <body>
         <Nav />
-        <main>{children}</main>
+        <main>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
-import crypto from "crypto";
 import { dbConnect } from "@/lib/config/db";
+import { verifyDbToken } from "@/lib/auth";
 import Cake from "@/lib/models/cake";
 
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!(await verifyDbToken(req))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     await dbConnect();
     const clients = await Cake.find({ is_deleted: false }).sort({ createdAt: -1 });
@@ -14,6 +16,7 @@ export async function GET() {
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
+
 export async function POST(req: NextRequest) {
   try {
     await dbConnect();

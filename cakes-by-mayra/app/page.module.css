@@ -64,7 +64,7 @@
 
 .img-pics {
   width: 100%;
-  max-width: 300px; 
+  max-width: 300px;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -76,6 +76,14 @@
   will-change: transform, box-shadow;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
+
+.loading-text {
+  text-align: center;
+  width: 100%;
+  margin: 2rem 0;
+  font-size: 1rem;
+}
+
 
 @media (hover: hover) {
   .img-pics:hover {
@@ -91,6 +99,7 @@
     gap: 20px;
     padding: 0 15px;
   }
+
   .img-pics {
     border-radius: 14px;
   }
@@ -100,21 +109,25 @@
   .home-container {
     padding: 0 16px;
   }
+
   .home-pics-div {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
     padding: 0;
     margin: 25px auto;
   }
+
   .logo {
     max-width: 140px;
     margin: 24px auto 16px auto;
   }
+
   .greetings-span {
     font-size: 0.95rem;
     line-height: 1.5;
     margin-bottom: 24px;
   }
+
   .img-pics {
     border-radius: 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02), 0 8px 16px rgba(40, 40, 50, 0.05);

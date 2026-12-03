@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect } from "@/lib/config/db";
+import { verifyDbToken } from "@/lib/auth";
 import Cookie from "@/lib/models/cookie";
 
 interface RouteParams {
@@ -8,6 +9,9 @@ interface RouteParams {
 
 export async function GET(req: NextRequest, { params }: RouteParams) {
   try {
+    if (!(await verifyDbToken(req))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     await dbConnect();
     const { id } = await params;
     const client = await Cookie.findById(id);
@@ -20,6 +24,9 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
 
 export async function PUT(req: NextRequest, { params }: RouteParams) {
   try {
+    if (!(await verifyDbToken(req))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     await dbConnect();
     const { id } = await params;
     const body = await req.json();
@@ -33,6 +40,9 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
 
 export async function DELETE(req: NextRequest, { params }: RouteParams) {
   try {
+    if (!(await verifyDbToken(req))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     await dbConnect();
     const { id } = await params;
     const deleted = await Cookie.findByIdAndUpdate(id, { is_deleted: true }, { new: true });

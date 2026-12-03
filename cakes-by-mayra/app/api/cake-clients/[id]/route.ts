@@ -11,7 +11,6 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
   if (!(await verifyDbToken(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-
   try {
     await dbConnect();
     const { id } = await params;
@@ -29,7 +28,6 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
   if (!(await verifyDbToken(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-
   try {
     await dbConnect();
     const { id } = await params;
@@ -46,7 +44,6 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
   if (!(await verifyDbToken(req))) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-
   try {
     await dbConnect();
     const { id } = await params;

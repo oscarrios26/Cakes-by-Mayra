@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
     try {
         await dbConnect();
         const { username, password } = await req.json();
-        console.log('this is api route', username, password)
+
         if (!username || !password) {
             return NextResponse.json(
                 { error: "Username and password are required" },
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
         }
 
         const admin = await Admin.findOne({ username }).select("+password");
-        console.log(admin)
+
         if (!admin || !admin.password) {
             return NextResponse.json(
                 { error: "Invalid username or password" },

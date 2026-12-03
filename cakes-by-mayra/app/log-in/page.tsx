@@ -1,5 +1,4 @@
 "use client";
-
 import styles from "./log-in.module.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -33,10 +32,9 @@ export default function LogIn() {
         try {
             const response = await fetch("/api/login", {
                 method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(credentials),
             });
-
-
             const data = await response.json()
 
             if (!response.ok) {

@@ -6,7 +6,6 @@ export async function POST(req: NextRequest) {
     try {
         const authHeader = req.headers.get("authorization");
         const token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
-
         if (token) {
             await dbConnect();
             await Admin.updateOne({ token }, { $set: { token: "" } });

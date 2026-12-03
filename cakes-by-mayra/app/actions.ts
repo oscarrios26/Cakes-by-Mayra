@@ -133,6 +133,8 @@ export async function getAdminGalleryPictures(category: GalleryCategory): Promis
     }));
 }
 
+
+
 export async function deleteAdminGalleryPicture(key: string) {
   await s3Client.send(
     new DeleteObjectCommand({
@@ -153,7 +155,7 @@ export async function deleteAdminGalleryPicture(key: string) {
 export async function uploadAdminGalleryPicture(formData: FormData) {
   const file = formData.get("files") as File | null;
   const category = formData.get("category") as string | null;
-  console.log('this is category', category)
+
   if (!file || !category) {
     throw new Error("File and category are required.");
   }

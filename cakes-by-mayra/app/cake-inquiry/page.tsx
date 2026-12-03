@@ -1,5 +1,4 @@
 "use client";
-
 import styles from "./cake-form.module.css";
 import { useState, useRef } from "react";
 import { GoFileSubmodule } from "react-icons/go";
@@ -79,6 +78,7 @@ export default function CakeForm() {
 
       const response = await fetch("/api/cake-clients", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...inquiry, s3: fileNames }),
       });
 

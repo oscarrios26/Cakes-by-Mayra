@@ -14,7 +14,7 @@ async function createSingleAdmin() {
         }
 
         const username = "";
-        const plainPassword = "$";
+        const plainPassword = "";
         const hashedPassword = await bcrypt.hash(plainPassword, 12);
 
         await Admin.create({

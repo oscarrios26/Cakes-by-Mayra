@@ -9,7 +9,7 @@ export interface CakeClient extends Document {
   cake_finish: string;
   delivery_method: string;
   address: string;
-  s3: string[]; 
+  s3: string[];
   is_open: boolean;
   is_deleted: boolean;
 
@@ -19,31 +19,48 @@ const CakeClientSchema: Schema = new Schema(
   {
     name: {
       type: String,
+      required: true,
+      trim: true,
     },
     email: {
       type: String,
-      match: /.+\@.+\..+/, 
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: /.+\@.+\..+/,
     },
     phone_number: {
       type: String,
+      required: true,
+      trim: true,
     },
     servings: {
       type: String,
+      required: true,
+      trim: true,
     },
     date_needed: {
       type: String,
+      required: true,
+      trim: true,
     },
     cake_finish: {
       type: String,
+      required: true,
+      trim: true,
     },
     delivery_method: {
       type: String,
+      required: true,
+      trim: true,
     },
     address: {
       type: String,
+      trim: true,
     },
     s3: {
       type: [String],
+      default: [],
     },
     is_open: {
       type: Boolean,
@@ -56,6 +73,7 @@ const CakeClientSchema: Schema = new Schema(
   },
   { timestamps: true }
 );
+
 
 
 const CakeClient: Model<CakeClient> = mongoose.models["cake-client"] || mongoose.model<CakeClient>("cake-client", CakeClientSchema);

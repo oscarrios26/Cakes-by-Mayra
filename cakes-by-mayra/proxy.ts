@@ -1,7 +1,12 @@
-import { NextResponse, NextRequest} from "next/server";
-import { jwtVerify } from "jose"; 
+import { NextResponse, NextRequest } from "next/server";
+import { jwtVerify } from "jose";
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl
+
+  if (req.method === "POST" && (pathname === "/api/cake-clients" || pathname === "/api/cookie-clients")) {
+    return NextResponse.next();
+  }
 
   const tokenKey = process.env.TOKEN_KEY;
   if (!tokenKey) {
@@ -18,7 +23,7 @@ export async function middleware(req: NextRequest) {
   try {
     const secret = new TextEncoder().encode(tokenKey);
     await jwtVerify(token, secret);
-    
+
     return NextResponse.next();
   } catch (error) {
     return NextResponse.json({ error: "Unauthorized: Invalid or expired token" }, { status: 401 });
@@ -27,7 +32,9 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/api/cake-clients/:id+",
-    "/api/cookie-clients/:id+",
+    "/api/cake-clients",
+    "/api/cake-clients/:path*",
+    "/api/cookie-clients",
+    "/api/cookie-clients/:path*",
   ],
 };

@@ -1,9 +1,7 @@
 "use client";
-
 import styles from "./dashboard.module.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import GalleryUploader from "@/app/components/GalleryUploader/GalleryUploader";
 
 interface ClientOrder {
@@ -36,55 +34,77 @@ export default function DashboardPage() {
             router.push("/log-in");
             return;
         }
-
         const fetchAllOrders = async () => {
+            const token = localStorage.getItem("token");
+            const headers: HeadersInit = token
+                ? { Authorization: `Bearer ${token}` }
+                : {};
+
             try {
                 const [cakesRes, cookiesRes] = await Promise.all([
-                    api.get("/cake-clients"),
-                    api.get("/cookie-clients"),
+                    fetch("/api/cake-clients", { headers }),
+                    fetch("/api/cookie-clients", { headers }),
                 ]);
 
-                const cakesWithType = (cakesRes.data || []).map((order: ClientOrder) => ({
+                if (cakesRes.status === 401 || cookiesRes.status === 401) {
+                    localStorage.removeItem("token");
+                    router.push("/login");
+                    return;
+                }
+
+                if (!cakesRes.ok || !cookiesRes.ok) {
+                    throw new Error("Failed to fetch orders");
+                }
+
+                const [cakesData, cookiesData] = await Promise.all([
+                    cakesRes.json(),
+                    cookiesRes.json(),
+                ]);
+
+                const cakesWithType = (cakesData || []).map((order: ClientOrder) => ({
                     ...order,
                     type: "Cake" as const,
                 }));
 
-                const cookiesWithType = (cookiesRes.data || []).map((order: ClientOrder) => ({
+                const cookiesWithType = (cookiesData || []).map((order: ClientOrder) => ({
                     ...order,
                     type: "Cookie" as const,
                 }));
 
                 setCakeOrders(cakesWithType);
                 setCookieOrders(cookiesWithType);
-
-            } catch (err: any) {
-                if (err?.response?.status === 401) {
-                    localStorage.removeItem("token");
-                    router.push("/login");
-                } else {
-                    setError("Failed to load client inquiries.");
-                }
+            } catch {
+                setError("Failed to load client inquiries.");
             } finally {
                 setLoading(false);
             }
         };
-
         fetchAllOrders();
     }, [router]);
 
     const handleDelete = async (order: ClientOrder) => {
-        const confirmDelete = window.confirm(
-            `Remove ${order.name}'s ${order.type?.toLowerCase()} inquiry?`
-        );
+        const confirmDelete = window.confirm(`Remove ${order.name}'s ${order.type?.toLowerCase()} inquiry?`);
+
         if (!confirmDelete) return;
 
-        const endpoint =
-            order.type === "Cake"
-                ? `/cake-clients/${order._id}`
-                : `/cookie-clients/${order._id}`;
+        const endpoint = order.type === "Cake"
+            ? `/api/cake-clients/${order._id}`
+            : `/api/cookie-clients/${order._id}`;
+
+        const token = localStorage.getItem("token");
 
         try {
-            await api.delete(endpoint);
+            const response = await fetch(endpoint, {
+                method: "DELETE",
+                headers: {
+                    Authorization: token ? `Bearer ${token}` : "",
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to delete inquiry");
+            }
+
             if (order.type === "Cake") {
                 setCakeOrders((prev) => prev.filter((item) => item._id !== order._id));
             } else {
@@ -95,14 +115,22 @@ export default function DashboardPage() {
         }
     };
 
+
     const handleLogout = async () => {
+        const token = localStorage.getItem("token");
         try {
-            await api.post("/log-out");
+            await fetch("/api/log-out", {
+                method: "POST",
+                headers: {
+                    Authorization: token ? `Bearer ${token}` : "",
+                },
+            });
         } finally {
             localStorage.removeItem("token");
             router.push("/log-in");
         }
     };
+
 
     const displayedOrders = activeTab === "cakes" ? cakeOrders : cookieOrders;
 

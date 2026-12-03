@@ -13,7 +13,6 @@ export async function verifyDbToken(req: NextRequest): Promise<boolean> {
     try {
         const secret = new TextEncoder().encode(process.env.TOKEN_KEY);
         await jwtVerify(token, secret);
-
         await dbConnect();
         const admin = await Admin.findOne({ token });
         return Boolean(admin);

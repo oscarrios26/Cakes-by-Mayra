@@ -1,5 +1,4 @@
 "use client";
-
 import styles from "./cookie-form.module.css";
 import { useState, useRef } from "react";
 import { GoFileSubmodule } from "react-icons/go";
@@ -85,6 +84,7 @@ export default function CookieForm() {
 
       const response = await fetch("/api/cookie-clients", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...inquiry, s3: fileNames }),
       });
 

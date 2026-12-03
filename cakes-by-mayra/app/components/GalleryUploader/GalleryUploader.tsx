@@ -1,13 +1,8 @@
 "use client";
-
 import styles from "./GalleryUploader.module.css";
 import { useEffect, useState, useCallback } from "react";
 import { GoFileSubmodule } from "react-icons/go";
-import {
-    uploadAdminGalleryPicture,
-    getAdminGalleryPictures,
-    deleteAdminGalleryPicture,
-} from "@/app/actions";
+import { uploadAdminGalleryPicture, getAdminGalleryPictures, deleteAdminGalleryPicture, } from "@/app/actions";
 
 interface GalleryItem {
     Key: string;
