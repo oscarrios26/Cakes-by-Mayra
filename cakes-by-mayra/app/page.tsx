@@ -32,7 +32,8 @@ export default async function Home() {
               className={styles["img-pics"]}
               width={300}
               height={300}
-              loading="eager"
+              loading={index < 4 ? "eager" : "lazy"}
+              decoding="async"
             />
           </div>
         ))}
