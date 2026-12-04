@@ -10,7 +10,7 @@ export default async function CookieGallery() {
       <span className={styles["gallery-span"]}>Cookie Gallery</span>
 
       <div className={styles["img-flex-container"]}>
-        {cookiePics?.map((pic) => (
+        {cookiePics?.map((pic, index) => (
           <div key={pic.Key} className={styles["img-wrapper"]}>
             <Image
               src={`${process.env.NEXT_PUBLIC_WS_PREFIX}/${pic.Key}`}
@@ -18,7 +18,8 @@ export default async function CookieGallery() {
               className={styles["img-pics"]}
               width={300}
               height={300}
-              loading="eager"
+              loading={index < 4 ? "eager" : "lazy"}
+              decoding="async"
             />
           </div>
         ))}
