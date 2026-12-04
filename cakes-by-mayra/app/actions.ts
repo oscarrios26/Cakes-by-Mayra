@@ -3,7 +3,7 @@ import { ListObjectsV2Command, PutObjectCommand, DeleteObjectCommand } from "@aw
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { s3Client } from "../lib/s3"
 
-if (!process.env.AWS_REGION || !process.env.AWS_ACCESS_KEY_ID || !process.env.AWS_SECRET_ACCESS_KEY) {
+if (!process.env.MY_AWS_REGION || !process.env.MY_AWS_ACCESS_KEY_ID || !process.env.MY_AWS_SECRET_ACCESS_KEY) {
   throw new Error("Missing required AWS environment variables in .env file!");
 }
 
@@ -126,7 +126,7 @@ export async function getAdminGalleryPictures(category: GalleryCategory): Promis
     });
 
     const response = await s3Client.send(command);
-    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
+    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.MY_AWS_REGION}.amazonaws.com`;
 
     return (response.Contents || [])
       .filter((item) => item.Key && !item.Key.endsWith("/"))
@@ -190,7 +190,7 @@ export async function uploadAdminGalleryPicture(formData: FormData) {
 
     updateTag(category);
 
-    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
+    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.MY_AWS_REGION}.amazonaws.com`;
 
     return {
       Key: key,
