@@ -2,6 +2,8 @@ import styles from './page.module.css';
 import Image from "next/image";
 
 export default function Loading() {
+    const placeholders = Array.from({ length: 9 });
+
     return (
         <div className={styles["home-container"]}>
             {process.env.NEXT_PUBLIC_LOGO && (
@@ -19,8 +21,14 @@ export default function Loading() {
             <span className={styles["greetings-span"]}>
                 Thanks for visiting Cakes by Mayra, home bakery located in Arlington, TX where you can order custom cookies and cakes.
             </span>
-            <hr />
-            <p className={styles["loading-text"]}>Loading gallery...</p>
+            <hr className={styles["hr-line"]} />
+            <div className={styles["home-pics-div"]}>
+                {placeholders.map((_, index) => (
+                    <div key={index} className={styles["img-wrapper"]}>
+                        <div className={styles["skeleton-card"]} />
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }

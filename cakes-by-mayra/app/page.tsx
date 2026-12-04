@@ -3,6 +3,7 @@ import Image from "next/image";
 import { fetchHomePictures } from "@/app/actions";
 
 export default async function Home() {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
   const pictures = await fetchHomePictures();
 
   return (
@@ -24,7 +25,7 @@ export default async function Home() {
       </span>
       <hr />
       <div className={styles["home-pics-div"]}>
-        {pictures?.map((pic) => (
+        {pictures?.map((pic, index) => (
           <div key={pic.Key} className={styles["img-wrapper"]}>
             <Image
               src={`${process.env.NEXT_PUBLIC_WS_PREFIX}/${pic.Key}`}
@@ -32,6 +33,7 @@ export default async function Home() {
               className={styles["img-pics"]}
               width={300}
               height={300}
+              loading="eager"
             />
           </div>
         ))}

@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import { uploadToS3 } from "../actions"
+import { sentNotification } from "@/lib/sendAdminSms";
 
 interface Inquiry {
   name: string;
@@ -81,6 +82,9 @@ export default function CakeForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...inquiry, s3: fileNames }),
       });
+
+
+      await sentNotification("Cake", { ...inquiry, s3: fileNames });
 
       if (!response.ok) throw new Error("Network submission response failed");
 

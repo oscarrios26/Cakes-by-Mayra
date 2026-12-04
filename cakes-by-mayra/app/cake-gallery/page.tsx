@@ -3,6 +3,8 @@ import Image from "next/image";
 import { fetchCakePictures } from "@/app/actions";
 
 export default async function CakeGallery() {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+
   const cakePics = await fetchCakePictures();
 
   return (
@@ -17,6 +19,7 @@ export default async function CakeGallery() {
               className={styles["img-pics"]}
               width={300}
               height={300}
+              loading="eager"
             />
           </div>
         ))}

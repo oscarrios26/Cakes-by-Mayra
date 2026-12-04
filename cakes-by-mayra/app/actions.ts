@@ -89,20 +89,24 @@ export async function fetchCookiePictures(): Promise<Picture[]> {
 
 
 export async function uploadToS3(formData: FormData): Promise<string> {
-  const file = formData.get("file") as File;
-  const fileKey = String(formData.get("fileKey") || "");
-  const buffer = Buffer.from(await file.arrayBuffer());
+  try {
+    const file = formData.get("file") as File;
+    const fileKey = String(formData.get("fileKey") || "");
+    const buffer = Buffer.from(await file.arrayBuffer());
 
-  await s3Client.send(
-    new PutObjectCommand({
-      Bucket: process.env.NEXT_PUBLIC_CAKES_FORM!,
-      Key: fileKey,
-      Body: buffer,
-      ContentType: file.type,
-    })
-  );
+    await s3Client.send(
+      new PutObjectCommand({
+        Bucket: process.env.NEXT_PUBLIC_CAKES_FORM!,
+        Key: fileKey,
+        Body: buffer,
+        ContentType: file.type,
+      })
+    );
 
-  return fileKey;
+    return fileKey;
+  } catch (error) {
+    throw error;
+  }
 }
 
 
@@ -115,73 +119,85 @@ export interface GalleryPicture {
 export type GalleryCategory = "home-pictures" | "cakes-pictures" | "cookies-pictures";
 
 export async function getAdminGalleryPictures(category: GalleryCategory): Promise<GalleryPicture[]> {
-  const command = new ListObjectsV2Command({
-    Bucket: process.env.BUCKET_NAME,
-    Prefix: `${category}`,
-  });
+  try {
+    const command = new ListObjectsV2Command({
+      Bucket: process.env.BUCKET_NAME,
+      Prefix: `${category}`,
+    });
 
-  const response = await s3Client.send(command);
-  const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
+    const response = await s3Client.send(command);
+    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
 
-  return (response.Contents || [])
-    .filter((item) => item.Key && !item.Key.endsWith("/"))
-    .sort((a, b) => (b.LastModified?.getTime() || 0) - (a.LastModified?.getTime() || 0))
-    .map((item) => ({
-      Key: item.Key!,
-      url: `${bucketUrl}/${item.Key}`,
-      lastModified: item.LastModified?.toISOString(),
-    }));
+    return (response.Contents || [])
+      .filter((item) => item.Key && !item.Key.endsWith("/"))
+      .sort((a, b) => (b.LastModified?.getTime() || 0) - (a.LastModified?.getTime() || 0))
+      .map((item) => ({
+        Key: item.Key!,
+        url: `${bucketUrl}/${item.Key}`,
+        lastModified: item.LastModified?.toISOString(),
+      }));
+  } catch (error) {
+    throw error;
+  }
 }
 
 
 
 export async function deleteAdminGalleryPicture(key: string) {
-  await s3Client.send(
-    new DeleteObjectCommand({
-      Bucket: process.env.BUCKET_NAME!,
-      Key: key,
-    })
-  );
+  try {
+    await s3Client.send(
+      new DeleteObjectCommand({
+        Bucket: process.env.BUCKET_NAME!,
+        Key: key,
+      })
+    );
 
-  const category = key.split("/")[0];
+    const category = key.split("/")[0];
 
-  if (category) {
-    updateTag(category);
+    if (category) {
+      updateTag(category);
+    }
+  } catch (error) {
+    throw error;
   }
 }
 
 
 
 export async function uploadAdminGalleryPicture(formData: FormData) {
-  const file = formData.get("files") as File | null;
-  const category = formData.get("category") as string | null;
+  try {
+    const file = formData.get("files") as File | null;
+    const category = formData.get("category") as string | null;
 
-  if (!file || !category) {
-    throw new Error("File and category are required.");
-  }
+    if (!file || !category) {
+      throw new Error("File and category are required.");
+    }
 
-  const uniqueId = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
-  const safeFileName = file.name.replace(/\s+/g, "-");
-  const key = `${category}/${Date.now()}-${uniqueId}-${safeFileName}`;
+    const uniqueId = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+    const safeFileName = file.name.replace(/\s+/g, "-");
+    const key = `${category}/${Date.now()}-${uniqueId}-${safeFileName}`;
 
-  const buffer = Buffer.from(await file.arrayBuffer());
+    const buffer = Buffer.from(await file.arrayBuffer());
 
-  await s3Client.send(
-    new PutObjectCommand({
-      Bucket: process.env.BUCKET_NAME!,
+    await s3Client.send(
+      new PutObjectCommand({
+        Bucket: process.env.BUCKET_NAME!,
+        Key: key,
+        Body: buffer,
+        ContentType: file.type,
+      })
+    );
+
+    updateTag(category);
+
+    const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
+
+    return {
       Key: key,
-      Body: buffer,
-      ContentType: file.type,
-    })
-  );
-
-  updateTag(category);
-
-  const bucketUrl = `https://${process.env.BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com`;
-
-  return {
-    Key: key,
-    url: `${bucketUrl}/${key}`,
-    lastModified: new Date().toISOString(),
-  };
+      url: `${bucketUrl}/${key}`,
+      lastModified: new Date().toISOString(),
+    };
+  } catch (error) {
+    throw error;
+  }
 }

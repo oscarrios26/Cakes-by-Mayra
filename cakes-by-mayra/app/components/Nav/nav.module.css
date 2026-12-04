@@ -1,6 +1,6 @@
-:root {
+:global(:root) {
     --color-1: #ffffff;
-    --color-2: white;
+    --color-2: #ffffff;
     --background-color-1: rgba(248, 184, 214, 0.754);
     --background-color-2: rgba(244, 169, 203, 0.95);
 }
@@ -10,48 +10,24 @@
     text-decoration: none;
     color: var(--color-1);
     transition: opacity 0.2s ease-in-out;
-    font-size: 2.5rem;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    white-space: nowrap;
+    line-height: 1.1;
 }
 
-.homeLink {
-    text-decoration: none;
-    color: var(--color-1);
-    transition: opacity 0.2s ease-in-out;
-}
-
-.homeLink:hover {
-    text-decoration: underline;
-    opacity: 0.9;
-}
-
-.cakeGalleryLink {
-    text-decoration: none;
-    color: var(--color-1);
-    transition: opacity 0.2s ease-in-out;
-}
-
-.cakeGalleryLink:hover {
-    text-decoration: underline;
-    opacity: 0.9;
-}
-
-.cookieGalleryLink {
-    text-decoration: none;
-    color: var(--color-1);
-    transition: opacity 0.2s ease-in-out;
-}
-
-.cookieGalleryLink:hover {
-    text-decoration: underline;
-    opacity: 0.9;
-}
-
+.homeLink,
+.cakeGalleryLink,
+.cookieGalleryLink,
 .formLink {
     text-decoration: none;
     color: var(--color-1);
     transition: opacity 0.2s ease-in-out;
+    white-space: nowrap;
 }
 
+.homeLink:hover,
+.cakeGalleryLink:hover,
+.cookieGalleryLink:hover,
 .formLink:hover {
     text-decoration: underline;
     opacity: 0.9;
@@ -66,6 +42,7 @@
     background-color: var(--background-color-1);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
+
 
 .mobile {
     display: none;
@@ -102,7 +79,7 @@
     pointer-events: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
     .nav {
         display: none;
     }
@@ -110,7 +87,8 @@
     .mobile {
         display: flex;
         flex-direction: column;
-        align-items: start;
+        align-items: stretch;
+        position: relative;
         background-color: var(--background-color-1);
         width: 100%;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -121,18 +99,39 @@
     }
 
     .navName {
-        font-size: 1.5rem;
+        font-family: var(--font-heading), Georgia, serif;
+        font-size: 2rem;
         color: var(--color-1);
         margin: 0;
-        padding: 16px;
+        height: 60px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: flex-end;
+        padding: 0 70px 4px 20px;
         font-weight: bold;
+        line-height: 1;
+    }
+
+
+
+    .myLinks {
+        display: none;
+        width: 100%;
+    }
+
+    .myLinks.open {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
     }
 
     .myLinks a {
         display: block;
+        width: 100%;
+        box-sizing: border-box;
         padding: 14px 20px;
         font-size: 1rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .myLinks a:last-child {
@@ -143,17 +142,4 @@
         background-color: var(--background-color-2);
         font-weight: bold;
     }
-
-    .myLinks {
-        display: none;
-    }
-
-    .myLinks.open {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-    }
-
-
-
 }
