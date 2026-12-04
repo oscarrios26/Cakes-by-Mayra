@@ -88,11 +88,9 @@ export default function CookieForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...inquiry, s3: fileNames }),
       });
+      if (!response.ok) throw new Error("Network submission response failed");
 
       await sentNotification("Cookie", { ...inquiry, s3: fileNames });
-
-
-      if (!response.ok) throw new Error("Network submission response failed");
 
       setIsSubmitted(true);
       setFormMsg("*Inquiry Submitted. Please allow 24-48 hours for response.*");

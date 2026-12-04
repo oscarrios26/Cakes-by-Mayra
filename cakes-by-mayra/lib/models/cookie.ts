@@ -41,7 +41,6 @@ const CookieClientSchema: Schema = new Schema(
     },
     count: {
       type: String,
-      required: true,
       trim: true,
     },
     date_needed: {
