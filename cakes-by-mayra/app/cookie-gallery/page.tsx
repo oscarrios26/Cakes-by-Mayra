@@ -3,7 +3,6 @@ import Image from "next/image";
 import { fetchCookiePictures } from "@/app/actions";
 
 export default async function CookieGallery() {
-  await new Promise((resolve) => setTimeout(resolve, 3000));
   const cookiePics = await fetchCookiePictures();
 
   return (
