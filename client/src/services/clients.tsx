@@ -120,11 +120,3 @@ export const deleteCookieClient = async (id: string) => {
   }
 };
 
-export const errorLog = async (message: ErrorLog) => {
-  try {
-    const response = await api.post('/error-logs/', message);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-};

@@ -1,7 +1,6 @@
 import "./Home.scss"
 import Layout from "../../components/Layout/Layout"
 import { useEffect, useState } from 'react';
-import { errorLog } from '../../services/clients'
 import { s3, getHomeParams } from "../../services/apiConfig"
 
 interface Picture {
@@ -23,7 +22,6 @@ export default function Home() {
           setPictures(formattedPictures)
         }
       } catch (error: unknown) {
-        await errorLog({ error_message: `An error occurred listObject Home.tsx: ${error instanceof Error ? error.message : 'Unknown error'}` });
       }
     }
     listObject()
