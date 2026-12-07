@@ -1,6 +1,6 @@
 "use client";
 import styles from "./cookie-form.module.css";
-import { useState, useRef } from "react";
+import { useState, useRef, useActionState } from "react";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import { uploadToS3 } from "@/app/actions";
@@ -31,7 +31,6 @@ const initialInquiry: Inquiry = {
 };
 
 export default function CookieForm() {
-  const [loading, setLoading] = useState<boolean>(false);
   const [formMsg, setFormMsg] = useState<string>("");
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
@@ -55,15 +54,13 @@ export default function CookieForm() {
 
   const isSubmittingRef = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const submitAction = async (_prevState: null, _formData: FormData) => {
 
-    if (isSubmittingRef.current) return;
+    if (isSubmittingRef.current) return null;
     isSubmittingRef.current = true;
 
     setIsSubmitted(false);
     setIsError(false);
-    setLoading(true);
 
     try {
       let fileNames: string[] = [];
@@ -101,13 +98,15 @@ export default function CookieForm() {
       setFormMsg("*Servers temporary down. Please try again later.*");
     } finally {
       isSubmittingRef.current = false;
-      setLoading(false);
     }
+    return null;
   };
+
+  const [_state, formAction, isPending] = useActionState(submitAction, null);
 
   return (
     <div className={styles["form-container"]}>
-      <form className={styles["form"]} onSubmit={handleSubmit}>
+      <form className={styles["form"]} action={formAction}>
         <h1>COOKIE ORDER INQUIRY FORM</h1>
         <p className={styles["intro-text"]}>
           Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
@@ -203,15 +202,15 @@ export default function CookieForm() {
             </div>
           )}
 
-          {loading ? (
+          {isPending ? (
             <div className={styles["spinner-div"]}>
               <TailSpin color="rgb(244, 169, 203)" radius="8px" width="70px" />
             </div>
           ) : (
             <div className={styles["submit-section"]}>
               {!isSubmitted && (
-                <button type="submit" className={styles["submit-btn"]} disabled={loading}>
-                  {loading ? "Submitting..." : "Submit Inquiry"}
+                <button type="submit" className={styles["submit-btn"]} disabled={isPending}>
+                  {isPending ? "Submitting..." : "Submit Inquiry"}
                 </button>
               )}
             </div>
