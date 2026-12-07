@@ -1,6 +1,6 @@
 "use client";
 import styles from "./cake-form.module.css";
-import { useState, useRef } from "react";
+import { useState, useRef, useActionState } from "react";
 import { GoFileSubmodule } from "react-icons/go";
 import { TailSpin } from "react-loader-spinner";
 import { uploadToS3 } from "../actions"
@@ -31,7 +31,6 @@ const initialInquiry: Inquiry = {
 };
 
 export default function CakeForm() {
-  const [loading, setLoading] = useState<boolean>(false);
   const [formMsg, setFormMsg] = useState<string>("");
   const [inquiry, setInquiry] = useState<Inquiry>(initialInquiry);
   const [files, setFiles] = useState<File[]>([]);
@@ -47,18 +46,16 @@ export default function CakeForm() {
     setFiles([...files, ...Array.from(e.target.files)]);
   };
 
+
   const isSubmittingRef = useRef(false);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const submitAction = async (_prevState: null, _formData: FormData) => {
 
-    if (isSubmittingRef.current) return;
+    if (isSubmittingRef.current) return null;
     isSubmittingRef.current = true;
 
     setIsSubmitted(false);
     setIsError(false);
-    setLoading(true);
-
     try {
       let fileNames: string[] = [];
 
@@ -98,14 +95,15 @@ export default function CakeForm() {
       setFormMsg("*Servers temporary down. Please try again later.*");
     } finally {
       isSubmittingRef.current = false;
-      setLoading(false);
     }
+    return null;
   };
 
+  const [_state, formAction, isPending] = useActionState(submitAction, null);
 
   return (
     <div className={styles["form-container"]}>
-      <form className={styles["form"]} onSubmit={handleSubmit}>
+      <form className={styles["form"]} action={formAction}>
         <h1>CAKE ORDER INQUIRY FORM</h1>
         <p className={styles["intro-text"]}>
           Thank you for your interest! Please review all information provided below and feel free to contact Mayra directly through email cakesbymayra@gmail.com or through direct message @ 6827011376 if you have any questions or concerns.
@@ -200,15 +198,15 @@ export default function CakeForm() {
             </div>
           )}
 
-          {loading ? (
+          {isPending ? (
             <div className={styles["spinner-div"]}>
               <TailSpin color="rgb(244, 169, 203)" radius="8px" width="70px" />
             </div>
           ) : (
             <div className={styles["submit-section"]}>
               {!isSubmitted && (
-                <button type="submit" disabled={loading} className={styles["submit-btn"]}>
-                  {loading ? "Submitting..." : "Submit Inquiry"}
+                <button type="submit" disabled={isPending} className={styles["submit-btn"]}>
+                  {isPending ? "Submitting..." : "Submit Inquiry"}
                 </button>
               )}
             </div>
