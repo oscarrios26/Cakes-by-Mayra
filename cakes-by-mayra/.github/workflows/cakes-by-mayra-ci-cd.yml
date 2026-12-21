@@ -1,0 +1,62 @@
+name: Cakes by Mayra CI/CD
+
+on:
+  push:
+    branches: [master, osc-dev]
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cakes-by-mayra
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cakes-by-mayra/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check TypeScript
+        run: npx --no-install tsc --noEmit
+
+      - name: Build Next.js app
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: npm run build
+
+  deploy-production:
+    needs: check-and-build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cakes-by-mayra
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cakes-by-mayra/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Deploy Next.js app to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
+          SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
+          npx --yes netlify-cli deploy --build --prod --site "$SITE_ID" --auth "$TOKEN"
