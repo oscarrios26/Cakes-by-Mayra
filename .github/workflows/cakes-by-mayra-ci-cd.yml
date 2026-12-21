@@ -60,3 +60,8 @@ jobs:
           TOKEN=$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')
           SITE_ID=$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')
           npx --yes netlify-cli deploy --build --prod --site "$SITE_ID" --auth "$TOKEN"
+
+    env:
+      MY_AWS_REGION: ${{ secrets.MY_AWS_REGION }}
+      MY_AWS_ACCESS_KEY_ID: ${{ secrets.MY_AWS_ACCESS_KEY_ID }}
+      MY_AWS_SECRET_ACCESS_KEY: ${{ secrets.MY_AWS_SECRET_ACCESS_KEY }}
