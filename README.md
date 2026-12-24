@@ -39,23 +39,30 @@ A full-stack client web application for **Cakes by Mayra**, a home bakery in Arl
 ## Project Structure
 
 ```text
-├── .github/workflows/         # GitHub Actions CI/CD workflow definitions
-├── src/ (or app/)
-│   ├── app/
-│   │   ├── api/               # Next.js backend API routes (auth, inquiries, gallery S3, notifications)
-│   │   ├── cake-gallery/      # Dynamic S3 cake portfolio page
-│   │   ├── cookie-gallery/    # Dynamic S3 cookie portfolio page
-│   │   ├── cake-inquiry/      # Custom cake order form with photo upload
-│   │   ├── cookie-inquiry/    # Custom cookie order form with photo upload
-│   │   ├── dashboard/         # Protected client dashboard (orders, messages & S3 photo manager)
-│   │   └── page.tsx           # Showcase homepage
-│   ├── components/            # Responsive Nav, Footer & UI components
-│   ├── lib/                   # MongoDB connection, S3 client, messaging & jose JWT helpers
-│   └── models/                # Mongoose schemas (CakeClient, CookieClient, Admin)
-├── netlify.toml
-├── next.config.ts
-├── package.json
-└── tsconfig.json
+├── .github/workflows/             # GitHub Actions CI/CD pipelines
+└── cakes-by-mayra/
+    ├── app/
+    │   ├── api/                   # Next.js API routes (cake-clients, cookie-clients, login, log-out)
+    │   ├── cake-gallery/          # Dynamic S3 cake portfolio page
+    │   ├── cookie-gallery/        # Dynamic S3 cookie portfolio page
+    │   ├── cake-inquiry/          # Custom cake order form with photo upload
+    │   ├── cookie-inquiry/        # Custom cookie order form with photo upload
+    │   ├── dashboard/             # Protected client dashboard (orders & S3 gallery manager)
+    │   ├── log-in/                # Admin login page
+    │   ├── components/            # Nav, Footer & GalleryUploader components
+    │   ├── actions.ts             # Next.js Server Actions
+    │   └── page.tsx               # Showcase homepage
+    ├── lib/
+    │   ├── config/db.ts           # MongoDB connection setup
+    │   ├── models/                # Mongoose schemas (admin.ts, cake.ts, cookie.ts)
+    │   ├── auth.ts                # jose JWT signing & verification helpers
+    │   ├── s3.ts                  # AWS S3 client & upload/delete utilities
+    │   └── sendAdminSms.ts        # SMS order notification helper
+    ├── netlify.toml               # Netlify build & Next.js plugin config
+    ├── next.config.ts
+    ├── package.json
+    ├── proxy.ts                   # Route protection & request proxy
+    └── tsconfig.json
 ```
 
 ---
