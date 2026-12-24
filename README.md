@@ -2,7 +2,8 @@
 
 A full-stack client web application for **Cakes by Mayra**, a home bakery in Arlington, TX specializing in custom cakes and cookies. Built end-to-end with **Next.js (App Router)** and **TypeScript**, featuring a showcase homepage, cake and cookie galleries, custom order forms where customers can upload inspiration photos, an integrated order messaging/notification system, a protected client dashboard secured with **`jose`** JWT authentication, and automated builds/deployments via a **GitHub Actions CI/CD pipeline**.
 
-**https://www.cakesbymayraa.com/(https://www.cakesbymayraa.com/)** • ****
+**[Live Website](https://www.cakesbymayraa.com)** • **[GitHub Repository](https://github.com)**
+
 
 ---
 
