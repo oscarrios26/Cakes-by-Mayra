@@ -9,11 +9,12 @@ A full-stack client web application for **Cakes by Mayra**, a home bakery in Arl
 
 ## Screenshots
 
-| Home Page | Cake Gallery | Admin Dashboard |
-| :---: | :---: | :---: |
-| <img width="250" alt="Cakes by Mayra Home" src="https://github.com/user-attachments/assets/fca581ee-b14c-4542-94a8-7e28e6c1365c" /> | <img width="250" alt="Cake Gallery" src="https://github.com/user-attachments/assets/4799d406-6e5a-445a-953d-8075168c41a6" /> | <img width="250" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/535efc32-6572-453c-869b-52f90b95a4d3" /> |
+| Home Page | Cake Gallery | Order Form | Admin Dashboard |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Cakes by Mayra Home" src="https://github.com/user-attachments/assets/fca581ee-b14c-4542-94a8-7e28e6c1365c" /> | <img width="200" alt="Cake Gallery" src="https://github.com/user-attachments/assets/4799d406-6e5a-445a-953d-8075168c41a6" /> | <img width="200" alt="Order Inquiry Form" src="PASTE_YOUR_GITHUB_IMAGE_URL_HERE" /> | <img width="200" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/535efc32-6572-453c-869b-52f90b95a4d3" /> |
 
 ---
+
 
 
 ## Key Features
