@@ -11,8 +11,7 @@ A full-stack client web application for **Cakes by Mayra**, a home bakery in Arl
 
 | Home Page | Cake Gallery | Order Form | Admin Dashboard |
 | :---: | :---: | :---: | :---: |
-| <img width="200" alt="Cakes by Mayra Home" src="https://github.com/user-attachments/assets/fca581ee-b14c-4542-94a8-7e28e6c1365c" /> | <img width="200" alt="Cake Gallery" src="https://github.com/user-attachments/assets/4799d406-6e5a-445a-953d-8075168c41a6" /> | <img width="1273" height="2637" alt="IMG_3118" src="https://github.com/user-attachments/assets/105688e7-65f4-4d46-83ce-0a4a777b5cb5" />
- | <img width="200" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/535efc32-6572-453c-869b-52f90b95a4d3" /> |
+| <img width="200" alt="Cakes by Mayra Home" src="https://github.com/user-attachments/assets/fca581ee-b14c-4542-94a8-7e28e6c1365c" /> | <img width="200" alt="Cake Gallery" src="https://github.com/user-attachments/assets/4799d406-6e5a-445a-953d-8075168c41a6" /> | <img width="200" alt="Cake Order Inquiry Form" src="https://github.com/user-attachments/assets/105688e7-65f4-4d46-83ce-0a4a777b5cb5" /> | <img width="200" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/535efc32-6572-453c-869b-52f90b95a4d3" /> |
 
 ---
 
